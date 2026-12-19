@@ -7,8 +7,8 @@ const BROKER_CONFIG = {
   name: 'YAMANO Real Estate',
   brandName: 'YAMANO Real Estate',
   brandShortName: 'YAMANO',
-  phoneDisplay: '+212 6 00 00 00 00',
-  whatsappNumber: '212600000000', // International format without '+'
+  phoneDisplay: '+212 645-344473',
+  whatsappNumber: '212645344473', // International format without '+'
   adminPassword: 'yamano2026',    // Change this password before publishing
 };
 
@@ -1012,6 +1012,10 @@ function buildWhatsAppUrl(message) {
   return `https://wa.me/${BROKER_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+function phoneTelHref() {
+  return `tel:${BROKER_CONFIG.phoneDisplay.replace(/[^\d+]/g, '')}`;
+}
+
 function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.add('show');
@@ -1254,6 +1258,7 @@ function renderListings() {
               <button class="btn btn-primary btn-sm" data-detail-id="${item.id}" type="button">${escapeHtml(t('btnDetails'))}</button>
               <a class="btn btn-whatsapp btn-sm" data-wa-track-id="${item.id}" href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener">${escapeHtml(t('btnWaShort'))}</a>
             </div>
+            <div class="card-wa-number" dir="ltr">💬 ${escapeHtml(BROKER_CONFIG.phoneDisplay)}</div>
           </div>
         </article>
       `;
@@ -1348,7 +1353,11 @@ function openPropertyDetail(id) {
           <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.85rem;">${BROKER_CONFIG.name} — ${escapeHtml(t('brandSub'))}</p>
           <div style="display:grid; gap:0.55rem;">
             <a class="btn btn-whatsapp" data-wa-track-id="${item.id}" href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener">${escapeHtml(t('detailWaBtn'))}</a>
-            <a class="btn btn-outline" href="tel:${BROKER_CONFIG.phoneDisplay.replace(/\s+/g, '')}">${escapeHtml(t('detailCallBtn'))} ${BROKER_CONFIG.phoneDisplay}</a>
+            <a class="btn btn-outline" href="${phoneTelHref()}">${escapeHtml(t('detailCallBtn'))} ${escapeHtml(BROKER_CONFIG.phoneDisplay)}</a>
+          </div>
+          <div class="detail-wa-number" dir="ltr">
+            <span>${escapeHtml(t('navWhatsapp'))}:</span>
+            <a href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener">${escapeHtml(BROKER_CONFIG.phoneDisplay)}</a>
           </div>
         </div>
 
@@ -1723,12 +1732,16 @@ function initBrokerUI() {
   document.getElementById('broker-brand-name').textContent = BROKER_CONFIG.brandName;
   document.getElementById('broker-brand-short').textContent = BROKER_CONFIG.brandShortName;
   document.getElementById('broker-brand-sub').textContent = t('brandSub');
-  document.getElementById('footer-phone').textContent = `${t('footerPhoneLabel')} ${BROKER_CONFIG.phoneDisplay}`;
+  const footerPhoneLink = document.getElementById('footer-phone-link');
+  footerPhoneLink.textContent = BROKER_CONFIG.phoneDisplay;
+  footerPhoneLink.href = phoneTelHref();
+  document.getElementById('footer-wa-number').textContent = BROKER_CONFIG.phoneDisplay;
   document.getElementById('year-now').textContent = new Date().getFullYear();
 
   const defaultWa = buildWhatsAppUrl(t('waGreeting'));
   document.getElementById('header-whatsapp').href = defaultWa;
   document.getElementById('floating-whatsapp').href = defaultWa;
+  document.getElementById('footer-whatsapp').href = defaultWa;
 
   renderListings();
 }

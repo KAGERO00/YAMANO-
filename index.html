@@ -352,8 +352,14 @@
         </div>
         <div>
           <h4 style="color: #fff; margin-bottom: 0.5rem;" data-i18n="footerContact">تواصل مباشر</h4>
-          <p style="font-size: 0.9rem;" id="footer-phone">الهاتف: +212 6 00 00 00 00</p>
-          <p style="font-size: 0.9rem;" data-i18n="footerHours">ساعات العمل: الاثنين - السبت (9 ص - 8 م)</p>
+          <div class="footer-contact-line">
+            <span><span data-i18n="footerPhoneLabel">الهاتف:</span> <a id="footer-phone-link" href="tel:+212645344473" dir="ltr">+212 645-344473</a></span>
+            <span data-i18n="footerHours">ساعات العمل: الاثنين - السبت (9 ص - 8 م)</span>
+          </div>
+          <a class="btn btn-whatsapp btn-sm footer-wa" id="footer-whatsapp" href="https://wa.me/212645344473" target="_blank" rel="noopener">
+            💬 <span data-i18n="navWhatsapp">واتساب مباشر</span>
+            <span class="footer-wa-number" id="footer-wa-number" dir="ltr">+212 645-344473</span>
+          </a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -560,6 +566,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261219a"></script>
+  <script src="app.js?v=20261219b"></script>
 </body>
 </html>
