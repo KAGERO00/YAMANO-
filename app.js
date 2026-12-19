@@ -6,6 +6,7 @@
 const BROKER_CONFIG = {
   name: 'YAMANO Real Estate',
   brandName: 'YAMANO Real Estate',
+  brandShortName: 'YAMANO',
   phoneDisplay: '+212 6 00 00 00 00',
   whatsappNumber: '212600000000', // International format without '+'
   adminPassword: 'yamano2026',    // Change this password before publishing
@@ -1720,6 +1721,7 @@ if (mobileMenuBtn && mobileNavDrawer) {
 // Init static broker labels & links
 function initBrokerUI() {
   document.getElementById('broker-brand-name').textContent = BROKER_CONFIG.brandName;
+  document.getElementById('broker-brand-short').textContent = BROKER_CONFIG.brandShortName;
   document.getElementById('broker-brand-sub').textContent = t('brandSub');
   document.getElementById('footer-phone').textContent = `${t('footerPhoneLabel')} ${BROKER_CONFIG.phoneDisplay}`;
   document.getElementById('year-now').textContent = new Date().getFullYear();

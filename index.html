@@ -35,7 +35,8 @@
           <img src="images/yamano-logo.jpg" alt="YAMANO Real Estate Logo" />
         </div>
         <div class="brand-text">
-          <strong id="broker-brand-name" dir="ltr" style="text-align:start;">YAMANO Real Estate</strong>
+          <strong id="broker-brand-name" class="brand-name-full" dir="ltr" style="text-align:start;">YAMANO Real Estate</strong>
+          <strong id="broker-brand-short" class="brand-name-short" dir="ltr" style="text-align:start;">YAMANO</strong>
           <span id="broker-brand-sub" data-i18n="brandSub">يامانو للعقارات • الدار البيضاء والمغرب</span>
         </div>
       </div>
@@ -70,6 +71,11 @@
 
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile menu">
+      <div class="mobile-lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="ar" type="button">AR</button>
+        <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
       <a href="#listings-section" data-i18n="mobListings">🏘️ تصفح العقارات</a>
       <a href="#categories-section" data-i18n="mobCategories">📂 التصنيفات</a>
       <a href="#about-section" data-i18n="mobAbout">👤 من أنا</a>
@@ -554,6 +560,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261218b"></script>
+  <script src="app.js?v=20261219a"></script>
 </body>
 </html>
