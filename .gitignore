@@ -1,0 +1,59 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+*secret*
+*api-key*
+*apikey*
+
+# Dependencies
+node_modules/
+bower_components/
+vendor/
+
+# Build / framework output
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.vite/
+coverage/
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS / local files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local
+*.bak
+*.tmp
+
+# Logs
+logs/
+*.log
+
+# Python local artifacts
+__pycache__/
+*.py[cod]
+
+# Keep generated site images tracked
+!images/
+!images/**

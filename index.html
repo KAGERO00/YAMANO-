@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAMANO Real Estate | يامانو للعقارات</title>
+  <link rel="icon" type="image/jpeg" href="images/yamano-logo.jpg" />
+  <meta name="description" content="YAMANO Real Estate | يامانو للعقارات — منصة إعلانات عقارية بالمغرب: شقق، فلل، بقع أرضية، ومحلات تجارية للبيع والكراء." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" id="canonical-url" href="http://localhost:8080/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YAMANO Real Estate" />
+  <meta property="og:title" id="og-title" content="YAMANO Real Estate | يامانو للعقارات" />
+  <meta property="og:description" id="og-description" content="عقارات موثوقة بالمغرب مع وساطة شخصية مباشرة عبر واتساب." />
+  <meta property="og:image" id="og-image" content="images/hero-villa.jpg" />
+  <meta property="og:url" id="og-url" content="http://localhost:8080/" />
+  <meta property="og:locale" id="og-locale" content="ar_MA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="tw-title" content="YAMANO Real Estate | يامانو للعقارات" />
+  <meta name="twitter:description" id="tw-description" content="عقارات موثوقة بالمغرب مع وساطة شخصية مباشرة عبر واتساب." />
+  <meta name="twitter:image" id="tw-image" content="images/hero-villa.jpg" />
+  <script type="application/ld+json" id="schema-org">{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brand-logo-trigger" role="button" tabindex="0" aria-label="YAMANO Real Estate">
+        <div class="brand-mark">
+          <img src="images/yamano-logo.jpg" alt="YAMANO Real Estate Logo" />
+        </div>
+        <div class="brand-text">
+          <strong id="broker-brand-name" dir="ltr" style="text-align:start;">YAMANO Real Estate</strong>
+          <span id="broker-brand-sub" data-i18n="brandSub">يامانو للعقارات • الدار البيضاء والمغرب</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#listings-section" data-i18n="navListings">العقارات</a>
+        <a href="#categories-section" data-i18n="navCategories">التصنيفات</a>
+        <a href="#about-section" data-i18n="navAbout">من أنا</a>
+        <a href="#owner-section" data-i18n="navOwner">اعرض عقارك</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="ar" type="button">AR</button>
+          <button class="lang-btn" data-lang="fr" type="button">FR</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <button class="btn btn-outline btn-sm" id="fav-filter-btn" type="button" title="Favorites">
+          ♥ <span class="hide-mobile" data-i18n="navFav">المفضلة</span> <span class="badge-count" id="fav-count">0</span>
+        </button>
+
+        <a class="btn btn-whatsapp btn-sm hide-mobile-btn" id="header-whatsapp" href="#" target="_blank" rel="noopener">
+          💬 <span class="hide-mobile" data-i18n="navWhatsapp">واتساب مباشر</span>
+        </a>
+
+        <button class="btn btn-outline btn-sm mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile menu">
+      <a href="#listings-section" data-i18n="mobListings">🏘️ تصفح العقارات</a>
+      <a href="#categories-section" data-i18n="mobCategories">📂 التصنيفات</a>
+      <a href="#about-section" data-i18n="mobAbout">👤 من أنا</a>
+      <a href="#owner-section" data-i18n="mobOwner">➕ اعرض عقارك معي</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-content">
+      <div class="hero-badge" data-i18n="heroBadge">★ خدمة شخصية مباشرة • بدون وسطاء إضافيين</div>
+      <h1 data-i18n="heroTitle">عقارك المناسب بوضوح تام، وبأفضل سعر في السوق</h1>
+      <p data-i18n="heroDesc">أهلاً بك في منصتي الخاصة. هنا أجمع لك نخبة العقارات التي عاينتها بنفسي وتأكدت من أوراقها وأسعارها لتشتري أو تستأجر وأنت مطمئن.</p>
+
+      <form class="search-box" id="hero-search-form">
+        <div class="field">
+          <label for="filter-deal" data-i18n="lblDeal">نوع العملية</label>
+          <select id="filter-deal">
+            <option value="all" data-i18n="optDealAll">الكل (بيع وكراء)</option>
+            <option value="sale" data-i18n="optDealSale">للبيع</option>
+            <option value="rent" data-i18n="optDealRent">للكراء (الإيجار)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-type" data-i18n="lblType">نوع العقار</label>
+          <select id="filter-type">
+            <option value="all" data-i18n="optTypeAll">جميع الأنواع</option>
+            <option value="شقة" data-i18n="typeApt">شقة</option>
+            <option value="فيلا" data-i18n="typeVilla">فيلا</option>
+            <option value="أرض" data-i18n="typeLand">أرض</option>
+            <option value="تجاري" data-i18n="typeComm">محل / مكتب تجاري</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-area" data-i18n="lblArea">الحي / المنطقة</label>
+          <select id="filter-area">
+            <option value="all" data-i18n="optAreaAll">جميع الأحياء</option>
+            <option value="المعاريف" data-area="المعاريف">المعاريف</option>
+            <option value="أنفا" data-area="أنفا">أنفا</option>
+            <option value="عين الذئاب" data-area="عين الذئاب">عين الذئاب</option>
+            <option value="بوسكورة" data-area="بوسكورة">بوسكورة</option>
+            <option value="وسط المدينة" data-area="وسط المدينة">وسط المدينة</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-max-price" data-i18n="lblMaxPrice">أقصى ميزانية (بالدرهم)</label>
+          <input type="number" id="filter-max-price" data-i18n-placeholder="phMaxPrice" placeholder="مثال: 1500000" min="0" step="10000" />
+        </div>
+
+        <button class="btn btn-accent" type="submit" data-i18n="btnSearch">🔍 ابحث الآن</button>
+      </form>
+
+      <div class="hero-trust">
+        <span data-i18n="trust1">✔ معاينة ميدانية لكل عقار</span>
+        <span data-i18n="trust2">✔ مواكبة كاملة حتى التوثيق والتحفيظ</span>
+        <span data-i18n="trust3">✔ استشارات مجانية عبر الواتساب</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section" id="categories-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="catTitle">تصفح حسب نوع العقار</h2>
+          <p data-i18n="catSub">اختر الفئة التي تبحث عنها لتصفية القائمة فوراً</p>
+        </div>
+      </div>
+
+      <div class="categories-grid" id="categories-grid">
+        <button class="category-card active" data-type="all" type="button">
+          <span class="category-icon">🏘️</span>
+          <strong data-i18n="catAll">جميع العقارات</strong>
+          <span id="count-all">0</span>
+        </button>
+        <button class="category-card" data-type="شقة" type="button">
+          <span class="category-icon">🏢</span>
+          <strong data-i18n="catApt">شقق سكنية</strong>
+          <span id="count-apt">0</span>
+        </button>
+        <button class="category-card" data-type="فيلا" type="button">
+          <span class="category-icon">🏡</span>
+          <strong data-i18n="catVilla">فلل ومنازل</strong>
+          <span id="count-villa">0</span>
+        </button>
+        <button class="category-card" data-type="أرض" type="button">
+          <span class="category-icon">🗺️</span>
+          <strong data-i18n="catLand">أراضي استثمارية</strong>
+          <span id="count-land">0</span>
+        </button>
+        <button class="category-card" data-type="تجاري" type="button">
+          <span class="category-icon">🏬</span>
+          <strong data-i18n="catComm">مكاتب ومحلات</strong>
+          <span id="count-comm">0</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listings Section -->
+  <section class="section section-alt" id="listings-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="listTitle">أحدث العروض العقارية</h2>
+          <p id="results-summary">...</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="deal-pills">
+          <button class="pill active" data-deal="all" type="button" data-i18n="pillAll">الكل</button>
+          <button class="pill" data-deal="sale" type="button" data-i18n="pillSale">للبيع</button>
+          <button class="pill" data-deal="rent" type="button" data-i18n="pillRent">للكراء</button>
+          <button class="pill" data-deal="sold" type="button" data-i18n="pillSold">صفقات منجزة</button>
+        </div>
+
+        <div class="field" style="min-width: 210px;">
+          <select id="sort-select" aria-label="Sort properties">
+            <option value="newest" data-i18n="sortNewest">الترتيب: الأحدث أولاً</option>
+            <option value="price-asc" data-i18n="sortPriceAsc">السعر: من الأقل للأعلى</option>
+            <option value="price-desc" data-i18n="sortPriceDesc">السعر: من الأعلى للأقل</option>
+            <option value="area-desc" data-i18n="sortAreaDesc">المساحة: الأكبر أولاً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="listings-grid"></div>
+    </div>
+  </section>
+
+  <!-- About the Broker -->
+  <section class="section" id="about-section">
+    <div class="container about-grid">
+      <div class="broker-card">
+        <div class="broker-profile">
+          <div class="broker-avatar">
+            <img src="images/yamano-logo.jpg" alt="YAMANO Real Estate" />
+          </div>
+          <div>
+            <h2 style="font-size: 1.45rem;" data-i18n="aboutTitle">YAMANO Real Estate — يامانو للعقارات</h2>
+            <p style="opacity: 0.85; font-size: 0.92rem;" data-i18n="aboutRole">وسيط ومستشار عقاري شخصي بالمغرب منذ 2018</p>
+          </div>
+        </div>
+        <p style="line-height: 1.85; opacity: 0.92;" data-i18n="aboutBio">
+          أعمل بشكل مستقل لأضمن لكل عميل تجربة شراء أو استئجار واضحة بدون تعقيدات أو وسطاء متعددين.
+          أقوم بفحص العقار وتصويره بنفسي والتفاوض المباشر مع المالك لتحصل على أفضل قيمة ممكنة.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong>+120</strong>
+            <span data-i18n="statDeals">صفقة ناجحة</span>
+          </div>
+          <div class="stat-box">
+            <strong data-i18n="statYearsVal">8 سنوات</strong>
+            <span data-i18n="statYears">خبرة ميدانية</span>
+          </div>
+          <div class="stat-box">
+            <strong>98%</strong>
+            <span data-i18n="statSat">رضا العملاء</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head" style="margin-bottom: 1rem;">
+          <div>
+            <h2 data-i18n="testTitle">ماذا يقول العملاء؟</h2>
+            <p data-i18n="testSub">تقييمات حقيقية لعملاء تم خدمتهم خلال العام الماضي</p>
+          </div>
+        </div>
+
+        <div class="testimonials">
+          <div class="testimonial-item">
+            <p data-i18n="test1">"تعامل احترافي وشفافية كبيرة في عرض كل تفاصيل العقار، ساعدنا في اقتناء شقة في المعاريف بثمن مناسب جداً."</p>
+            <strong data-i18n="test1Author">— م. يوسف بنعلي</strong>
+          </div>
+          <div class="testimonial-item">
+            <p data-i18n="test2">"سرعة في الاستجابة وتنظيم المواعيد. عرضت فيلتي في بوسكورة عن طريقه وتم البيع في وقت وجيز."</p>
+            <strong data-i18n="test2Author">— الحاج محمد التازي</strong>
+          </div>
+          <div class="testimonial-item">
+            <p data-i18n="test3">"المعلومات والصور في الموقع مطابقة تماماً للواقع، والتواصل عبر الواتساب مريح وسريع."</p>
+            <strong data-i18n="test3Author">— سلمى الإدريسي</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner CTA Section -->
+  <section class="section" id="owner-section">
+    <div class="container">
+      <div class="owner-cta">
+        <div>
+          <span class="hero-badge" data-i18n="ownerBadge">لملاك العقارات</span>
+          <h2 style="font-size: 1.85rem; margin-bottom: 0.75rem;" data-i18n="ownerTitle">هل لديك عقار تريد بيعه أو تأجيره؟</h2>
+          <p style="opacity: 0.88; margin-bottom: 1.25rem;" data-i18n="ownerDesc">
+            أرسل لي تفاصيل عقارك، وسأتولى تصويره باحترافية، نشره على منصتي، وفرز المشترين الجادين لك مجاناً حتى إتمام الصفقة.
+          </p>
+          <ul style="list-style: none; display: grid; gap: 0.45rem; font-size: 0.92rem; opacity: 0.92;">
+            <li data-i18n="ownerBullet1">✔ تقييم سعر العقار مجاناً حسب سوق الحي</li>
+            <li data-i18n="ownerBullet2">✔ تصوير فيديو وصور عالية الجودة</li>
+            <li data-i18n="ownerBullet3">✔ حفظ خصوصيتك وعدم نشر رقمك للعامة</li>
+          </ul>
+        </div>
+
+        <form class="owner-form" id="owner-lead-form">
+          <h3 style="color: var(--primary);" data-i18n="ownerFormTitle">أرسل بيانات عقارك</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="owner-name" data-i18n="lblName">الاسم</label>
+              <input type="text" id="owner-name" required data-i18n-placeholder="phName" placeholder="اسمك الكريم" />
+            </div>
+            <div class="field">
+              <label for="owner-phone" data-i18n="lblPhone">رقم الهاتف / الواتساب</label>
+              <input type="tel" id="owner-phone" required placeholder="06xxxxxxxx" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="owner-type" data-i18n="lblType">نوع العقار</label>
+              <select id="owner-type">
+                <option value="شقة" data-i18n="typeApt">شقة</option>
+                <option value="فيلا" data-i18n="typeVilla">فيلا</option>
+                <option value="أرض" data-i18n="typeLand">أرض</option>
+                <option value="تجاري" data-i18n="typeComm">محل / مكتب</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="owner-deal" data-i18n="lblWanted">المطلوب</label>
+              <select id="owner-deal">
+                <option value="بيع" data-i18n="optWantSale">بيع</option>
+                <option value="كراء" data-i18n="optWantRent">كراء</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="owner-notes" data-i18n="lblOwnerNotes">الحي والثمن المطلوب وأي تفاصيل</label>
+            <textarea id="owner-notes" rows="2" data-i18n-placeholder="phOwnerNotes" placeholder="مثال: حي المعاريف، مساحة 120م²، المطلوب 1.3 مليون درهم"></textarea>
+          </div>
+
+          <button class="btn btn-whatsapp" type="submit" data-i18n="btnOwnerSubmit">إرسال التفاصيل عبر واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.6rem;">
+            <img src="images/yamano-logo.jpg" alt="YAMANO Real Estate" style="width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--accent);" />
+            <h3 style="color: #fff; margin: 0;" dir="ltr">YAMANO Real Estate</h3>
+          </div>
+          <p style="font-size: 0.9rem; opacity: 0.82;" data-i18n="footerDesc">منصة عقارية شخصية بالمغرب تهدف لتقديم عروض موثوقة وخدمة وساطة سريعة وشفافة.</p>
+        </div>
+        <div>
+          <h4 style="color: #fff; margin-bottom: 0.5rem;" data-i18n="footerLinks">روابط سريعة</h4>
+          <div style="display: grid; gap: 0.35rem; font-size: 0.9rem;">
+            <a href="#listings-section" data-i18n="mobListings">تصفح العقارات</a>
+            <a href="#about-section" data-i18n="navAbout">من أنا</a>
+            <a href="#owner-section" data-i18n="mobOwner">اعرض عقارك معي</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="color: #fff; margin-bottom: 0.5rem;" data-i18n="footerContact">تواصل مباشر</h4>
+          <p style="font-size: 0.9rem;" id="footer-phone">الهاتف: +212 6 00 00 00 00</p>
+          <p style="font-size: 0.9rem;" data-i18n="footerHours">ساعات العمل: الاثنين - السبت (9 ص - 8 م)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-bottom:0.55rem;">
+          <button class="footer-link-btn" id="privacy-open" type="button" data-i18n="privacyLink">الخصوصية وملفات تعريف الارتباط</button>
+          <button class="footer-link-btn" id="cookie-settings" type="button" data-i18n="cookieSettings">إعدادات التتبّع</button>
+        </div>
+        © <span id="year-now"></span> <span data-i18n="footerCopy">جميع الحقوق محفوظة — YAMANO Real Estate | يامانو للعقارات</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="floating-whatsapp" id="floating-whatsapp" href="#" target="_blank" rel="noopener" data-i18n="floatingWa">
+    💬 تواصل واتساب
+  </a>
+
+  <!-- Property Details Modal -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" id="close-detail-modal" type="button" aria-label="Close">✕</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Password Modal -->
+  <div class="modal-backdrop" id="admin-auth-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button class="modal-close" id="close-auth-modal" type="button" aria-label="Close">✕</button>
+      <div style="text-align:center; margin-bottom:1rem;">
+        <img src="images/yamano-logo.jpg" alt="YAMANO" style="width:58px; height:58px; border-radius:50%; border:2px solid var(--accent); margin-bottom:0.5rem;" />
+        <h2 id="auth-modal-title" style="color:var(--primary); font-size:1.25rem;" data-i18n="authTitle">دخول لوحة السمسار</h2>
+        <p style="color:var(--text-muted); font-size:0.86rem;" data-i18n="authSub">أدخل كلمة المرور للوصول إلى إدارة الإعلانات</p>
+      </div>
+      <form id="admin-auth-form" style="display:grid; gap:0.85rem;">
+        <div class="field">
+          <label for="admin-password-input" data-i18n="authPassLbl">كلمة المرور</label>
+          <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div class="auth-error" id="auth-error-msg"></div>
+        <button class="btn btn-primary" type="submit" data-i18n="authSubmit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Solo Broker Dashboard Modal (Hidden behind logo 5-tap + password) -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="close-admin-modal" type="button" aria-label="Close">✕</button>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.35rem;">
+        <h2 style="color: var(--primary);" data-i18n="adminTitle">لوحة تحكم السمسار</h2>
+        <button class="btn btn-outline btn-sm" id="lock-admin-btn" type="button" data-i18n="adminLock">🔒 قفل اللوحة</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;" data-i18n="adminSub">
+        أضف عقاراً جديداً أو حدّث حالة العقارات (تُحفظ التغييرات محلياً في متصفحك).
+      </p>
+
+      <form id="add-listing-form" class="owner-form" style="border: 1px solid var(--border); margin-bottom: 1.5rem;">
+        <h3 style="color: var(--primary); font-size: 1rem;" data-i18n="adminAddTitle">+ إضافة إعلان عقاري جديد</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-title" data-i18n="adminLblTitle">عنوان الإعلان</label>
+            <input type="text" id="new-title" required data-i18n-placeholder="adminPhTitle" placeholder="مثال: شقة حديثة 3 غرف مع سطح خاص" />
+          </div>
+          <div class="field">
+            <label for="new-price" data-i18n="adminLblPrice">الثمن (بالدرهم)</label>
+            <input type="number" id="new-price" required min="500" placeholder="850000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-deal" data-i18n="lblDeal">نوع العملية</label>
+            <select id="new-deal">
+              <option value="sale" data-i18n="optDealSale">للبيع</option>
+              <option value="rent" data-i18n="pillRent">للكراء</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-type" data-i18n="lblType">نوع العقار</label>
+            <select id="new-type">
+              <option value="شقة" data-i18n="typeApt">شقة</option>
+              <option value="فيلا" data-i18n="typeVilla">فيلا</option>
+              <option value="أرض" data-i18n="typeLand">أرض</option>
+              <option value="تجاري" data-i18n="typeComm">تجاري</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-area-name" data-i18n="adminLblArea">الحي</label>
+            <select id="new-area-name">
+              <option value="المعاريف" data-area="المعاريف">المعاريف</option>
+              <option value="أنفا" data-area="أنفا">أنفا</option>
+              <option value="عين الذئاب" data-area="عين الذئاب">عين الذئاب</option>
+              <option value="بوسكورة" data-area="بوسكورة">بوسكورة</option>
+              <option value="وسط المدينة" data-area="وسط المدينة">وسط المدينة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-size" data-i18n="adminLblSize">المساحة (م²)</label>
+            <input type="number" id="new-size" required min="20" value="180" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-rooms" data-i18n="adminLblRooms">عدد الغرف</label>
+            <input type="number" id="new-rooms" min="0" value="3" />
+          </div>
+          <div class="field">
+            <label for="new-baths" data-i18n="adminLblBaths">عدد الحمامات</label>
+            <input type="number" id="new-baths" min="0" value="2" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-city" data-i18n="adminLblCity">المدينة</label>
+            <input type="text" id="new-city" value="الدار البيضاء" />
+          </div>
+          <div class="field">
+            <label for="new-address" data-i18n="adminLblAddress">الشارع / العنوان التقريبي</label>
+            <input type="text" id="new-address" data-i18n-placeholder="adminPhAddress" placeholder="مثال: شارع الأمير عبد القادر" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-floor" data-i18n="adminLblFloor">الطابق (اختياري)</label>
+            <input type="text" id="new-floor" data-i18n-placeholder="adminPhFloor" placeholder="مثال: 3 / 5" />
+          </div>
+          <div class="field">
+            <label for="new-furnished" data-i18n="adminLblFurnished">التأثيث</label>
+            <select id="new-furnished">
+              <option value="unfurnished" data-i18n="optFurnUnfurnished">غير مفروش</option>
+              <option value="furnished" data-i18n="optFurnFurnished">مفروش</option>
+              <option value="partly" data-i18n="optFurnPartly">مفروش جزئياً</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-image" data-i18n="adminLblImg">الصورة الرئيسية</label>
+          <select id="new-image">
+            <option value="images/apartment-living.jpg" data-i18n="imgOptApt">صورة شقة فاخرة</option>
+            <option value="images/family-villa.jpg" data-i18n="imgOptVilla">صورة فيلا عائلية</option>
+            <option value="images/hero-villa.jpg" data-i18n="imgOptPool">صورة فيلا بمسبح</option>
+            <option value="images/commercial-building.jpg" data-i18n="imgOptComm">صورة مبنى تجاري</option>
+          </select>
+        </div>
+        <fieldset class="gallery-picker">
+          <legend data-i18n="adminLblGallery">صور إضافية للمعرض (اختياري)</legend>
+          <label><input type="checkbox" class="new-gallery-check" value="images/family-villa.jpg" checked /> <span data-i18n="imgOptVilla">صورة فيلا عائلية</span></label>
+          <label><input type="checkbox" class="new-gallery-check" value="images/hero-villa.jpg" /> <span data-i18n="imgOptPool">صورة فيلا بمسبح</span></label>
+          <label><input type="checkbox" class="new-gallery-check" value="images/apartment-living.jpg" checked /> <span data-i18n="imgOptApt">صورة شقة فاخرة</span></label>
+          <label><input type="checkbox" class="new-gallery-check" value="images/commercial-building.jpg" /> <span data-i18n="imgOptComm">صورة مبنى تجاري</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="new-features" data-i18n="adminLblFeatures">المميزات (افصل بينها بفاصلة)</label>
+          <input type="text" id="new-features" data-i18n-placeholder="adminPhFeatures" placeholder="مسبح خاص، مرآب، قريب من الترامواي" />
+        </div>
+        <div class="field">
+          <label for="new-desc" data-i18n="adminLblDesc">وصف ومميزات مختصرة</label>
+          <textarea id="new-desc" rows="2" data-i18n-placeholder="adminPhDesc" placeholder="قريب من الخدمات، تشطيب ممتاز، مرآب خاص..."></textarea>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" type="submit" data-i18n="adminBtnPublish">نشر العقار الآن</button>
+          <button class="btn btn-outline" id="reset-demo-btn" type="button" data-i18n="adminBtnReset">استعادة البيانات الافتراضية</button>
+        </div>
+      </form>
+
+      <h3 style="font-size: 1rem; color: var(--primary);" data-i18n="adminManageTitle">إدارة الإعلانات الحالية</h3>
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="thCode">الرمز</th>
+              <th data-i18n="thProp">العقار</th>
+              <th data-i18n="thPrice">الثمن</th>
+              <th data-i18n="thStatus">الحالة</th>
+              <th data-i18n="thAction">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy / Cookie Notice -->
+  <div class="consent-banner" id="consent-banner" role="region" aria-label="Privacy notice">
+    <p id="consent-text">نستخدم تخزين المتصفح لحفظ تفضيلاتك، وتحليلات مجهولة المصدر فقط بعد موافقتك. لا نشارك بياناتك مع أطراف إعلانية.</p>
+    <div class="consent-actions">
+      <button class="btn btn-primary btn-sm" id="consent-accept" type="button" data-i18n="consentAccept">قبول</button>
+      <button class="btn btn-outline btn-sm" id="consent-reject" type="button" data-i18n="consentReject">ضروري فقط</button>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacy-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+      <button class="modal-close" id="privacy-close" type="button" aria-label="Close">✕</button>
+      <h2 id="privacy-title" style="color:var(--primary); font-size:1.2rem;" data-i18n="privacyTitle">الخصوصية وملفات تعريف الارتباط</h2>
+      <div class="privacy-content" id="privacy-content"></div>
+      <button class="btn btn-primary" id="privacy-done" type="button" data-i18n="privacyDone">حسناً</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js?v=20261218b"></script>
+</body>
+</html>
