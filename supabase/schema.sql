@@ -55,19 +55,23 @@ create policy "Public can read listings"
   to anon, authenticated
   using (true);
 
--- 2) الإضافة / التعديل / الحذف للمستخدمين المسجلين فقط (Supabase Auth)
+-- 2) الإضافة / التعديل / الحذف من لوحة تحكم السمسار
+-- لوحة التحكم محمية بكلمة المرور في BROKER_CONFIG.adminPassword داخل app.js
+-- (نفس النمط السابق)، لذلك نسمح لدور anon بالكتابة حتى تعمل الإضافة/التعديل/الحذف
+-- بدون تسجيل دخول Supabase Auth. ملاحظة أمنية: مفتاح anon عام، لذا من يملكه
+-- يستطيع نظرياً الكتابة مباشرة عبر API — نفس مستوى حماية النسخة القديمة.
 drop policy if exists "Authenticated can insert listings" on public.listings;
 create policy "Authenticated can insert listings"
   on public.listings
   for insert
-  to authenticated
+  to anon, authenticated
   with check (true);
 
 drop policy if exists "Authenticated can update listings" on public.listings;
 create policy "Authenticated can update listings"
   on public.listings
   for update
-  to authenticated
+  to anon, authenticated
   using (true)
   with check (true);
 
@@ -75,5 +79,5 @@ drop policy if exists "Authenticated can delete listings" on public.listings;
 create policy "Authenticated can delete listings"
   on public.listings
   for delete
-  to authenticated
+  to anon, authenticated
   using (true);

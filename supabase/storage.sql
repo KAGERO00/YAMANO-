@@ -27,27 +27,28 @@ create policy "Public can read yamano-images"
   to anon, authenticated
   using (bucket_id = 'yamano-images');
 
--- رفع الصور للمستخدمين المسجلين فقط (لوحة التحكم)
+-- رفع الصور من لوحة التحكم (المحمية بكلمة مرور BROKER_CONFIG.adminPassword في app.js)
+-- السماح لدور anon أيضاً حتى يعمل رفع الصور بدون Supabase Auth (نفس نمط النسخة القديمة)
 drop policy if exists "Authenticated can upload yamano-images" on storage.objects;
 create policy "Authenticated can upload yamano-images"
   on storage.objects
   for insert
-  to authenticated
+  to anon, authenticated
   with check (bucket_id = 'yamano-images');
 
--- استبدال/تعديل الصور للمسجلين فقط
+-- استبدال/تعديل الصور
 drop policy if exists "Authenticated can update yamano-images" on storage.objects;
 create policy "Authenticated can update yamano-images"
   on storage.objects
   for update
-  to authenticated
+  to anon, authenticated
   using (bucket_id = 'yamano-images')
   with check (bucket_id = 'yamano-images');
 
--- حذف الصور للمسجلين فقط
+-- حذف الصور
 drop policy if exists "Authenticated can delete yamano-images" on storage.objects;
 create policy "Authenticated can delete yamano-images"
   on storage.objects
   for delete
-  to authenticated
+  to anon, authenticated
   using (bucket_id = 'yamano-images');

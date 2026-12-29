@@ -139,12 +139,10 @@ const TRANSLATIONS = {
     footerCopy: 'جميع الحقوق محفوظة — YAMANO Real Estate | يامانو للعقارات',
     floatingWa: '💬 تواصل واتساب',
     authTitle: 'دخول لوحة السمسار',
-    authSub: 'أدخل بيانات الدخول للوصول إلى إدارة الإعلانات',
-    authEmailLbl: 'البريد الإلكتروني',
+    authSub: 'أدخل كلمة المرور للوصول إلى إدارة الإعلانات',
     authPassLbl: 'كلمة المرور',
     authSubmit: 'دخول',
-    authWrongPass: 'بيانات الدخول غير صحيحة',
-    authMissingEmail: 'أدخل البريد الإلكتروني للمسؤول',
+    authWrongPass: 'كلمة المرور غير صحيحة',
     adminTitle: 'لوحة تحكم السمسار',
     adminLock: '🔒 قفل اللوحة',
     adminSub: 'أضف عقاراً جديداً أو حدّث حالة العقارات (تُحفظ التغييرات تلقائياً).',
@@ -364,12 +362,10 @@ const TRANSLATIONS = {
     footerCopy: 'Tous droits réservés — YAMANO Real Estate',
     floatingWa: '💬 WhatsApp',
     authTitle: 'Accès Administrateur',
-    authSub: 'Entrez vos identifiants pour gérer les annonces',
-    authEmailLbl: 'E-mail',
+    authSub: 'Entrez le mot de passe pour gérer les annonces',
     authPassLbl: 'Mot de passe',
     authSubmit: 'Connexion',
-    authWrongPass: 'Identifiants incorrects',
-    authMissingEmail: 'Entrez l’e-mail de l’administrateur',
+    authWrongPass: 'Mot de passe incorrect',
     adminTitle: 'Tableau de bord du courtier',
     adminLock: '🔒 Verrouiller',
     adminSub: 'Ajoutez un bien ou mettez à jour son statut (enregistré automatiquement).',
@@ -587,12 +583,10 @@ const TRANSLATIONS = {
     footerCopy: 'All rights reserved — YAMANO Real Estate',
     floatingWa: '💬 WhatsApp',
     authTitle: 'Broker Panel Login',
-    authSub: 'Enter your credentials to manage property listings',
-    authEmailLbl: 'Email',
+    authSub: 'Enter password to manage property listings',
     authPassLbl: 'Password',
     authSubmit: 'Sign In',
-    authWrongPass: 'Incorrect credentials',
-    authMissingEmail: 'Enter the administrator email',
+    authWrongPass: 'Incorrect password',
     adminTitle: 'Broker Dashboard',
     adminLock: '🔒 Lock Panel',
     adminSub: 'Add new listings or update status (changes are saved automatically).',
@@ -1125,17 +1119,8 @@ async function syncListingsFromSupabase() {
   }
 }
 
-async function isAdminUnlocked() {
-  const client = getSupabase();
-  if (client) {
-    try {
-      const { data, error } = await client.auth.getSession();
-      if (error) return false;
-      return Boolean(data?.session);
-    } catch {
-      return false;
-    }
-  }
+// Admin access is always protected by BROKER_CONFIG.adminPassword only (same as before).
+function isAdminUnlocked() {
   return sessionStorage.getItem(STORAGE_KEYS.adminSession) === '1';
 }
 
@@ -1833,8 +1818,7 @@ imageUploadInput?.addEventListener('change', async (e) => {
   }
   if (validFiles.length === 0) return;
 
-  const client = getSupabase();
-  if (client && !(await isAdminUnlocked())) {
+  if (!isAdminUnlocked()) {
     showToast(t('toastAdminLoginRequired'));
     return;
   }
@@ -1902,15 +1886,8 @@ async function openSecretAdmin() {
 }
 
 function showAdminAuthModal() {
-  const client = getSupabase();
-  const emailField = document.getElementById('admin-email-field');
-  if (emailField) emailField.style.display = client ? '' : 'none';
   adminAuthModal.classList.add('open');
-  setTimeout(() => {
-    const emailInput = document.getElementById('admin-email-input');
-    if (client && emailInput && !emailInput.value.trim()) emailInput.focus();
-    else adminPasswordInput.focus();
-  }, 50);
+  setTimeout(() => adminPasswordInput.focus(), 50);
 }
 
 const brandTrigger = document.getElementById('brand-logo-trigger');
@@ -1936,41 +1913,8 @@ brandTrigger.addEventListener('keydown', (e) => {
   }
 });
 
-adminAuthForm.addEventListener('submit', async (e) => {
+adminAuthForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const client = getSupabase();
-
-  if (client) {
-    const emailInput = document.getElementById('admin-email-input');
-    const email = (emailInput?.value || SUPABASE_CONFIG.adminEmail || '').trim();
-    if (!email) {
-      authErrorMsg.textContent = t('authMissingEmail');
-      emailInput?.focus();
-      return;
-    }
-    authErrorMsg.textContent = '';
-    const submitBtn = adminAuthForm.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-    try {
-      const { error } = await client.auth.signInWithPassword({
-        email,
-        password: adminPasswordInput.value,
-      });
-      if (error) {
-        authErrorMsg.textContent = t('authWrongPass');
-        adminPasswordInput.select();
-        return;
-      }
-      adminAuthModal.classList.remove('open');
-      renderAdminTable();
-      adminModal.classList.add('open');
-      showToast(t('toastAdminUnlocked'));
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-    return;
-  }
-
   if (adminPasswordInput.value === BROKER_CONFIG.adminPassword) {
     sessionStorage.setItem(STORAGE_KEYS.adminSession, '1');
     adminAuthModal.classList.remove('open');
@@ -1988,15 +1932,7 @@ adminAuthModal.addEventListener('click', (e) => {
   if (e.target === adminAuthModal) adminAuthModal.classList.remove('open');
 });
 
-document.getElementById('lock-admin-btn').addEventListener('click', async () => {
-  const client = getSupabase();
-  if (client) {
-    try {
-      await client.auth.signOut();
-    } catch (err) {
-      console.warn('Supabase sign-out failed:', err);
-    }
-  }
+document.getElementById('lock-admin-btn').addEventListener('click', () => {
   sessionStorage.removeItem(STORAGE_KEYS.adminSession);
   adminModal.classList.remove('open');
   showToast(t('toastAdminLocked'));
@@ -2400,12 +2336,6 @@ function initConsent() {
 async function initSupabase() {
   const client = getSupabase();
   if (!client) return;
-  const emailField = document.getElementById('admin-email-field');
-  if (emailField) emailField.style.display = '';
-  const emailInput = document.getElementById('admin-email-input');
-  if (emailInput && SUPABASE_CONFIG.adminEmail && !emailInput.value) {
-    emailInput.value = SUPABASE_CONFIG.adminEmail;
-  }
   await syncListingsFromSupabase();
 }
 

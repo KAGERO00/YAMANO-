@@ -12,6 +12,7 @@
 | `supabase/schema.sql` | إنشاء جدول `public.listings` + الفهارس + سياسات RLS |
 | `supabase/seed.sql` | إدخال العقارات الافتراضية الستة (101–106) مع ترجماتها |
 | `supabase/storage.sql` | إنشاء bucket `yamano-images` + سياسات RLS للرفع/القراءة/الحذف |
+| `supabase/password-admin-policies.sql` | ترقية السياسات للمشاريع المُنشأة سابقاً (سماح `anon` بالكتابة للوحة المحمية بكلمة المرور) |
 | `supabase/README.md` | هذا الملف |
 
 ## 🚀 خطوات التنفيذ
@@ -21,12 +22,12 @@
 2. **SQL Editor** → **New query** → الصق `schema.sql` → **Run**.
 3. **New query** → الصق `seed.sql` → **Run**.
 4. **New query** → الصق `storage.sql` → **Run**.
-   - (بديل يدوي لـ `storage.sql`: **Storage → Create bucket** باسم `yamano-images` مع تفعيل **Public bucket**، ثم **Policies** للسماح بـ `SELECT` للجميع و `INSERT/UPDATE/DELETE` للمسجلين فقط.)
+   - (بديل يدوي لـ `storage.sql`: **Storage → Create bucket** باسم `yamano-images` مع تفعيل **Public bucket**، ثم **Policies** للسماح بـ `SELECT` للجميع و `INSERT/UPDATE/DELETE` للجميع.)
+- **إذا كنت نفّذت `schema.sql` و `storage.sql` من قبل**: شغّل فقط `password-admin-policies.sql` لتحديث السياسات (بدون حذف بياناتك).
 
-### 2) إنشاء حساب المسؤول (Supabase Auth)
-1. **Authentication** → **Users** → **Add user** → **Create new user**.
-2. أدخل بريداً وكلمة مرور قوية، وفعّل **Auto Confirm User**.
-   - مثال: `admin@yamano.ma`
+### 2) كلمة مرور لوحة التحكم (بدون Supabase Auth)
+- الدخول للوحة يبقى كما كان: **5 ضغطات على شعار الموقع + كلمة المرور** الموجودة في `BROKER_CONFIG.adminPassword` داخل `app.js` (القيمة الافتراضية `yamano2026` — لم تتغيّر).
+- لا حاجة لإنشاء مستخدم في **Authentication → Users** ولا لأي بريد إلكتروني.
 
 ### 3) ربط الموقع بالمشروع (متغيرات بيئة)
 
@@ -57,8 +58,8 @@
 
 ### 4) الدخول إلى لوحة التحكم
 - اضغط **5 مرات على شعار الموقع** أعلى الصفحة.
-- في وضع Supabase: **البريد الإلكتروني + كلمة المرور** (حساب Supabase Auth).
-- في الوضع المحلي: كلمة المرور `yamano2026`.
+- أدخل **كلمة المرور فقط**: `yamano2026` (أو القيمة المعدّلة في `BROKER_CONFIG.adminPassword`).
+- نفس كلمة المرور تعمل في الوضع المحلي وفي وضع Supabase (بدون بريد إلكتروني).
 
 ## 🖼️ صور العقارات في لوحة التحكم
 - زر **«📷 إضافة صور العقار»** يدعم اختيار صورة أو عدة صور (`JPG / PNG / WebP`، حد أقصى 5MB للصورة).
@@ -71,12 +72,13 @@
 ## 🔑 الأمان
 - `NEXT_PUBLIC_SUPABASE_URL` و `NEXT_PUBLIC_SUPABASE_ANON_KEY` آمنان للنشر في كود الويب (الوصول محكوم بـ RLS).
 - ⚠️ **لا تضع أبداً** `service_role key` في `config.js` أو `app.js` أو Git.
-- سياسات `schema.sql`:
-  - **الجميع (`anon`):** قراءة العقارات فقط.
-  - **المسجلون (`authenticated`):** إضافة / تعديل / حذف.
+- سياسات `schema.sql` / `password-admin-policies.sql`:
+  - **الجميع (`anon`):** قراءة العقارات + إضافة / تعديل / حذف (لأن لوحة التحكم محمية بكلمة المرور في `app.js` فقط، بنفس مستوى النسخة القديمة).
+  - **المسجلون (`authenticated`):** نفس الصلاحيات.
+  - ⚠️ ملاحظة أمنية: بما أن `anon key` عام، فمن يملكه يستطيع نظرياً تعديل البيانات مباشرة عبر API متجاوزاً كلمة المرور. إذا أردت حماية أقوى لاحقاً يمكن تفعيل Supabase Auth.
 - سياسات `storage.sql`:
-  - **الجميع:** قراءة صور `yamano-images` فقط.
-  - **المسجلون:** رفع / تعديل / حذف الصور.
+  - **الجميع (`anon`):** قراءة صور `yamano-images` + رفع / تعديل / حذف الصور.
+  - **المسجلون:** نفس الصلاحيات.
 
 ## 🗄️ مخطط قاعدة البيانات
 جدول `public.listings`:
