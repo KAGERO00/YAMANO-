@@ -27,6 +27,17 @@ const SITE_CONFIG = {
   analyticsId: '', // e.g. G-XXXXXXXXXX
 };
 
+// Supabase (optional): fill url + anonKey to store listings in the cloud.
+// Leave both empty to keep the original browser-only localStorage mode.
+// After enabling, create the admin user in Supabase Dashboard > Authentication > Users,
+// then put its email below (or leave empty to type it in the login modal).
+const SUPABASE_CONFIG = {
+  url: '',        // e.g. https://xxxxx.supabase.co
+  anonKey: '',    // Project Settings > API > anon public key
+  adminEmail: '', // e.g. admin@yamano.ma
+};
+let supabaseClient = null;
+
 const TRANSLATIONS = {
   ar: {
     pageTitle: 'YAMANO Real Estate | يامانو للعقارات',
@@ -119,13 +130,15 @@ const TRANSLATIONS = {
     footerCopy: 'جميع الحقوق محفوظة — YAMANO Real Estate | يامانو للعقارات',
     floatingWa: '💬 تواصل واتساب',
     authTitle: 'دخول لوحة السمسار',
-    authSub: 'أدخل كلمة المرور للوصول إلى إدارة الإعلانات',
+    authSub: 'أدخل بيانات الدخول للوصول إلى إدارة الإعلانات',
+    authEmailLbl: 'البريد الإلكتروني',
     authPassLbl: 'كلمة المرور',
     authSubmit: 'دخول',
-    authWrongPass: 'كلمة المرور غير صحيحة',
+    authWrongPass: 'بيانات الدخول غير صحيحة',
+    authMissingEmail: 'أدخل البريد الإلكتروني للمسؤول',
     adminTitle: 'لوحة تحكم السمسار',
     adminLock: '🔒 قفل اللوحة',
-    adminSub: 'أضف عقاراً جديداً أو حدّث حالة العقارات (تُحفظ التغييرات محلياً في متصفحك).',
+    adminSub: 'أضف عقاراً جديداً أو حدّث حالة العقارات (تُحفظ التغييرات تلقائياً).',
     adminAddTitle: '+ إضافة إعلان عقاري جديد',
     adminLblTitle: 'عنوان الإعلان',
     adminPhTitle: 'مثال: شقة حديثة 3 غرف مع سطح خاص',
@@ -194,6 +207,7 @@ const TRANSLATIONS = {
     toastWaOwner: 'جاري فتح واتساب لإرسال بيانات عقارك...',
     toastAdminUnlocked: 'تم فتح لوحة السمسار',
     toastAdminLocked: 'تم قفل لوحة السمسار',
+    toastSaveError: 'تعذّر حفظ التغيير. تحقق من الاتصال ومن صلاحيات حسابك.',
     defaultNewDesc: 'عقار مميز متاح للمعاينة، تواصل معنا لمزيد من التفاصيل.',
     waGreeting: 'مرحباً YAMANO Real Estate، أود الاستفسار عن العقارات المتاحة لديكم.',
     waCardMsg: (item, title, area) => `مرحباً YAMANO Real Estate، أود الاستفسار عن العقار رقم #${item.id}: ${title} (${area})`,
@@ -223,7 +237,7 @@ const TRANSLATIONS = {
     cookieSettings: 'إعدادات التتبّع',
     privacyTitle: 'الخصوصية وملفات تعريف الارتباط',
     privacyDone: 'حسناً',
-    privacyBody: 'يحفظ هذا الموقع تفضيلات اللغة والمفضلة وإعدادات التتبّع داخل متصفحك فقط. لا يوجد تسجيل دخول أو قاعدة بيانات على هذا الموقع. عند الضغط على أزرار واتساب تنتقل إلى موقع خارجي قد يضع ملفات تعريف ارتباط خاصة به. لا يتم تحميل أي تحليلات خارجية إلا بعد موافقتك.',
+    privacyBody: 'تُخزَّن إعلانات العقارات في قاعدة بيانات آمنة عبر Supabase. ويحفظ هذا الموقع تفضيلات اللغة والمفضلة وإعدادات التتبّع داخل متصفحك فقط. عند الضغط على أزرار واتساب تنتقل إلى موقع خارجي قد يضع ملفات تعريف ارتباط خاصة به. لا يتم تحميل أي تحليلات خارجية إلا بعد موافقتك.',
     consentText: 'نستخدم تخزين المتصفح لحفظ تفضيلاتك، وتحليلات مجهولة المصدر فقط بعد موافقتك. لا نشارك بياناتك مع أطراف إعلانية.',
     consentAccept: 'قبول التحليلات',
     consentReject: 'ضروري فقط',
@@ -321,13 +335,15 @@ const TRANSLATIONS = {
     footerCopy: 'Tous droits réservés — YAMANO Real Estate',
     floatingWa: '💬 WhatsApp',
     authTitle: 'Accès Administrateur',
-    authSub: 'Entrez le mot de passe pour gérer les annonces',
+    authSub: 'Entrez vos identifiants pour gérer les annonces',
+    authEmailLbl: 'E-mail',
     authPassLbl: 'Mot de passe',
     authSubmit: 'Connexion',
-    authWrongPass: 'Mot de passe incorrect',
+    authWrongPass: 'Identifiants incorrects',
+    authMissingEmail: 'Entrez l’e-mail de l’administrateur',
     adminTitle: 'Tableau de bord du courtier',
     adminLock: '🔒 Verrouiller',
-    adminSub: 'Ajoutez un bien ou mettez à jour son statut (enregistré localement dans votre navigateur).',
+    adminSub: 'Ajoutez un bien ou mettez à jour son statut (enregistré automatiquement).',
     adminAddTitle: '+ Ajouter une annonce',
     adminLblTitle: 'Titre de l’annonce',
     adminPhTitle: 'Ex : Appartement moderne 3 chambres avec terrasse',
@@ -394,6 +410,7 @@ const TRANSLATIONS = {
     toastWaOwner: 'Ouverture de WhatsApp...',
     toastAdminUnlocked: 'Tableau de bord déverrouillé',
     toastAdminLocked: 'Tableau de bord verrouillé',
+    toastSaveError: 'Échec de l’enregistrement. Vérifiez la connexion et vos droits.',
     defaultNewDesc: 'Bien d’exception disponible pour visite, contactez-nous pour plus d’informations.',
     waGreeting: 'Bonjour YAMANO Real Estate, je souhaite me renseigner sur vos biens disponibles.',
     waCardMsg: (item, title, area) => `Bonjour YAMANO Real Estate, je suis intéressé par le bien #${item.id} : ${title} (${area}).`,
@@ -423,7 +440,7 @@ const TRANSLATIONS = {
     cookieSettings: 'Préférences de suivi',
     privacyTitle: 'Confidentialité & cookies',
     privacyDone: 'OK',
-    privacyBody: 'Ce site conserve la langue, les favoris et vos préférences de suivi uniquement dans votre navigateur. Aucune base de données ni compte utilisateur sur ce site. Les boutons WhatsApp ouvrent un service externe pouvant déposer ses propres cookies. Les outils d’analyse ne sont chargés qu’avec votre accord.',
+    privacyBody: 'Les annonces immobilières sont stockées dans une base de données sécurisée via Supabase. Ce site conserve la langue, les favoris et vos préférences de suivi uniquement dans votre navigateur. Les boutons WhatsApp ouvrent un service externe pouvant déposer ses propres cookies. Les outils d’analyse ne sont chargés qu’avec votre accord.',
     consentText: 'Nous utilisons le stockage navigateur pour vos préférences, et des mesures d’audience anonymes uniquement avec votre accord.',
     consentAccept: 'Accepter',
     consentReject: 'Nécessaire seulement',
@@ -521,13 +538,15 @@ const TRANSLATIONS = {
     footerCopy: 'All rights reserved — YAMANO Real Estate',
     floatingWa: '💬 WhatsApp',
     authTitle: 'Broker Panel Login',
-    authSub: 'Enter password to manage property listings',
+    authSub: 'Enter your credentials to manage property listings',
+    authEmailLbl: 'Email',
     authPassLbl: 'Password',
     authSubmit: 'Sign In',
-    authWrongPass: 'Incorrect password',
+    authWrongPass: 'Incorrect credentials',
+    authMissingEmail: 'Enter the administrator email',
     adminTitle: 'Broker Dashboard',
     adminLock: '🔒 Lock Panel',
-    adminSub: 'Add new listings or update status (changes are saved locally in your browser).',
+    adminSub: 'Add new listings or update status (changes are saved automatically).',
     adminAddTitle: '+ Add New Property Listing',
     adminLblTitle: 'Listing Title',
     adminPhTitle: 'e.g. Modern 3-bedroom apartment with terrace',
@@ -594,6 +613,7 @@ const TRANSLATIONS = {
     toastWaOwner: 'Opening WhatsApp...',
     toastAdminUnlocked: 'Broker panel unlocked',
     toastAdminLocked: 'Broker panel locked',
+    toastSaveError: 'Could not save changes. Check your connection and permissions.',
     defaultNewDesc: 'Featured property available for viewing. Contact us for details.',
     waGreeting: 'Hello YAMANO Real Estate, I would like to inquire about your available properties.',
     waCardMsg: (item, title, area) => `Hello YAMANO Real Estate, I am interested in property #${item.id}: ${title} (${area}).`,
@@ -623,7 +643,7 @@ const TRANSLATIONS = {
     cookieSettings: 'Tracking settings',
     privacyTitle: 'Privacy & cookies',
     privacyDone: 'OK',
-    privacyBody: 'This site stores language, favorites, and tracking preferences only in your browser. There is no backend database or user account on this site. WhatsApp buttons open an external service that may set its own cookies. Analytics is loaded only after you agree.',
+    privacyBody: 'Property listings are stored in a secure database via Supabase. This site stores language, favorites, and tracking preferences only in your browser. WhatsApp buttons open an external service that may set its own cookies. Analytics is loaded only after you agree.',
     consentText: 'We use browser storage for your preferences and anonymous analytics only after you agree.',
     consentAccept: 'Accept analytics',
     consentReject: 'Essential only',
@@ -929,6 +949,10 @@ function normalizeListing(item) {
 }
 
 function loadListings() {
+  if (getSupabase()) {
+    // Cloud mode: show defaults instantly, then syncListingsFromSupabase() replaces them.
+    return structuredClone(DEFAULT_LISTINGS).map(normalizeListing);
+  }
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.listings);
     if (raw) {
@@ -942,7 +966,102 @@ function loadListings() {
 }
 
 function saveListings() {
+  if (getSupabase()) return; // never write listings to localStorage in cloud mode
   localStorage.setItem(STORAGE_KEYS.listings, JSON.stringify(listings));
+}
+
+// ============================================================
+// Supabase integration (optional cloud mode)
+// ============================================================
+function getSupabase() {
+  if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey) return null;
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') return null;
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+  }
+  return supabaseClient;
+}
+
+function rowToListing(row) {
+  return normalizeListing({
+    id: row.id,
+    title: row.title,
+    deal: row.deal,
+    status: row.status,
+    type: row.type,
+    area: row.area,
+    city: row.city,
+    address: row.address,
+    floor: row.floor,
+    furnished: row.furnished,
+    price: Number(row.price),
+    size: Number(row.size),
+    rooms: Number(row.rooms),
+    baths: Number(row.baths),
+    image: row.image,
+    images: Array.isArray(row.images) ? row.images : [],
+    features: Array.isArray(row.features) ? row.features : [],
+    description: row.description || '',
+    i18n: row.i18n && typeof row.i18n === 'object' ? row.i18n : {},
+    createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+  });
+}
+
+function listingToRow(item) {
+  return {
+    title: item.title,
+    deal: item.deal,
+    status: item.status,
+    type: item.type,
+    area: item.area,
+    city: item.city,
+    address: item.address,
+    floor: item.floor,
+    furnished: item.furnished,
+    price: item.price,
+    size: item.size,
+    rooms: item.rooms,
+    baths: item.baths,
+    image: item.image,
+    images: item.images,
+    features: item.features,
+    description: item.description,
+    i18n: item.i18n || {},
+    created_at: new Date(item.createdAt || Date.now()).toISOString(),
+  };
+}
+
+async function syncListingsFromSupabase() {
+  const client = getSupabase();
+  if (!client) return false;
+  try {
+    const { data, error } = await client
+      .from('listings')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    listings = (data || []).map(rowToListing);
+    renderListings();
+    if (adminModal.classList.contains('open')) renderAdminTable();
+    return true;
+  } catch (err) {
+    console.warn('Supabase fetch failed — keeping local/default data:', err);
+    return false;
+  }
+}
+
+async function isAdminUnlocked() {
+  const client = getSupabase();
+  if (client) {
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (error) return false;
+      return Boolean(data?.session);
+    } catch {
+      return false;
+    }
+  }
+  return sessionStorage.getItem(STORAGE_KEYS.adminSession) === '1';
 }
 
 function loadFavorites() {
@@ -1443,20 +1562,27 @@ function renderAdminTable() {
 }
 
 // Secret Admin Panel Trigger (5 taps on the brand logo)
-function isAdminUnlocked() {
-  return sessionStorage.getItem(STORAGE_KEYS.adminSession) === '1';
-}
-
-function openSecretAdmin() {
-  if (isAdminUnlocked()) {
+async function openSecretAdmin() {
+  if (await isAdminUnlocked()) {
     renderAdminTable();
     adminModal.classList.add('open');
   } else {
     authErrorMsg.textContent = '';
     adminPasswordInput.value = '';
-    adminAuthModal.classList.add('open');
-    setTimeout(() => adminPasswordInput.focus(), 50);
+    showAdminAuthModal();
   }
+}
+
+function showAdminAuthModal() {
+  const client = getSupabase();
+  const emailField = document.getElementById('admin-email-field');
+  if (emailField) emailField.style.display = client ? '' : 'none';
+  adminAuthModal.classList.add('open');
+  setTimeout(() => {
+    const emailInput = document.getElementById('admin-email-input');
+    if (client && emailInput && !emailInput.value.trim()) emailInput.focus();
+    else adminPasswordInput.focus();
+  }, 50);
 }
 
 const brandTrigger = document.getElementById('brand-logo-trigger');
@@ -1482,8 +1608,41 @@ brandTrigger.addEventListener('keydown', (e) => {
   }
 });
 
-adminAuthForm.addEventListener('submit', (e) => {
+adminAuthForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  const client = getSupabase();
+
+  if (client) {
+    const emailInput = document.getElementById('admin-email-input');
+    const email = (emailInput?.value || SUPABASE_CONFIG.adminEmail || '').trim();
+    if (!email) {
+      authErrorMsg.textContent = t('authMissingEmail');
+      emailInput?.focus();
+      return;
+    }
+    authErrorMsg.textContent = '';
+    const submitBtn = adminAuthForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { error } = await client.auth.signInWithPassword({
+        email,
+        password: adminPasswordInput.value,
+      });
+      if (error) {
+        authErrorMsg.textContent = t('authWrongPass');
+        adminPasswordInput.select();
+        return;
+      }
+      adminAuthModal.classList.remove('open');
+      renderAdminTable();
+      adminModal.classList.add('open');
+      showToast(t('toastAdminUnlocked'));
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+    return;
+  }
+
   if (adminPasswordInput.value === BROKER_CONFIG.adminPassword) {
     sessionStorage.setItem(STORAGE_KEYS.adminSession, '1');
     adminAuthModal.classList.remove('open');
@@ -1501,7 +1660,15 @@ adminAuthModal.addEventListener('click', (e) => {
   if (e.target === adminAuthModal) adminAuthModal.classList.remove('open');
 });
 
-document.getElementById('lock-admin-btn').addEventListener('click', () => {
+document.getElementById('lock-admin-btn').addEventListener('click', async () => {
+  const client = getSupabase();
+  if (client) {
+    try {
+      await client.auth.signOut();
+    } catch (err) {
+      console.warn('Supabase sign-out failed:', err);
+    }
+  }
   sessionStorage.removeItem(STORAGE_KEYS.adminSession);
   adminModal.classList.remove('open');
   showToast(t('toastAdminLocked'));
@@ -1616,7 +1783,7 @@ adminModal.addEventListener('click', (e) => {
 });
 
 // Admin Add Listing
-document.getElementById('add-listing-form').addEventListener('submit', (e) => {
+document.getElementById('add-listing-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nextId = listings.reduce((max, item) => Math.max(max, item.id), 100) + 1;
 
@@ -1649,46 +1816,105 @@ document.getElementById('add-listing-form').addEventListener('submit', (e) => {
     createdAt: Date.now(),
   });
 
-  listings.unshift(newListing);
-  saveListings();
+  const client = getSupabase();
+  let saved = newListing;
+
+  if (client) {
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    const { data, error } = await client
+      .from('listings')
+      .insert(listingToRow(newListing))
+      .select()
+      .single();
+    if (submitBtn) submitBtn.disabled = false;
+    if (error) {
+      console.error('Supabase insert failed:', error);
+      showToast(t('toastSaveError'));
+      return;
+    }
+    saved = rowToListing(data);
+  }
+
+  listings.unshift(saved);
+  if (!client) saveListings();
   renderAdminTable();
   renderListings();
   e.target.reset();
-  showToast(t('toastPublished', nextId));
-  trackEvent('admin_publish_property', { value: nextId });
+  showToast(t('toastPublished', saved.id));
+  trackEvent('admin_publish_property', { value: saved.id });
 });
 
-adminTableBody.addEventListener('click', (e) => {
+adminTableBody.addEventListener('click', async (e) => {
   const toggleBtn = e.target.closest('[data-toggle-status]');
   if (toggleBtn) {
     const id = Number(toggleBtn.dataset.toggleStatus);
     const target = listings.find((i) => i.id === id);
-    if (target) {
-      target.status = target.status === 'sold' ? 'available' : 'sold';
-      saveListings();
-      renderAdminTable();
-      renderListings();
-      showToast(t('toastUpdated'));
+    if (!target) return;
+    const nextStatus = target.status === 'sold' ? 'available' : 'sold';
+    const client = getSupabase();
+    if (client) {
+      const { error } = await client.from('listings').update({ status: nextStatus }).eq('id', id);
+      if (error) {
+        console.error('Supabase update failed:', error);
+        showToast(t('toastSaveError'));
+        return;
+      }
     }
+    target.status = nextStatus;
+    if (!client) saveListings();
+    renderAdminTable();
+    renderListings();
+    showToast(t('toastUpdated'));
     return;
   }
 
   const deleteBtn = e.target.closest('[data-delete-id]');
   if (deleteBtn) {
     const id = Number(deleteBtn.dataset.deleteId);
+    const client = getSupabase();
+    if (client) {
+      const { error } = await client.from('listings').delete().eq('id', id);
+      if (error) {
+        console.error('Supabase delete failed:', error);
+        showToast(t('toastSaveError'));
+        return;
+      }
+    }
     listings = listings.filter((i) => i.id !== id);
-    saveListings();
+    if (!client) saveListings();
     renderAdminTable();
     renderListings();
     showToast(t('toastDeleted'));
   }
 });
 
-document.getElementById('reset-demo-btn').addEventListener('click', () => {
-  listings = structuredClone(DEFAULT_LISTINGS);
-  saveListings();
-  renderAdminTable();
-  renderListings();
+document.getElementById('reset-demo-btn').addEventListener('click', async () => {
+  const defaults = structuredClone(DEFAULT_LISTINGS).map(normalizeListing);
+  const client = getSupabase();
+
+  if (client) {
+    const { error: deleteError } = await client.from('listings').delete().neq('id', 0);
+    if (deleteError) {
+      console.error('Supabase reset (delete) failed:', deleteError);
+      showToast(t('toastSaveError'));
+      return;
+    }
+    const { error: insertError } = await client
+      .from('listings')
+      .insert(defaults.map((item) => ({ id: item.id, ...listingToRow(item) })));
+    if (insertError) {
+      console.error('Supabase reset (insert) failed:', insertError);
+      showToast(t('toastSaveError'));
+      return;
+    }
+    await syncListingsFromSupabase();
+  } else {
+    listings = defaults;
+    saveListings();
+    renderAdminTable();
+    renderListings();
+  }
   showToast(t('toastReset'));
 });
 
@@ -1783,5 +2009,18 @@ function initConsent() {
   });
 }
 
+async function initSupabase() {
+  const client = getSupabase();
+  if (!client) return;
+  const emailField = document.getElementById('admin-email-field');
+  if (emailField) emailField.style.display = '';
+  const emailInput = document.getElementById('admin-email-input');
+  if (emailInput && SUPABASE_CONFIG.adminEmail && !emailInput.value) {
+    emailInput.value = SUPABASE_CONFIG.adminEmail;
+  }
+  await syncListingsFromSupabase();
+}
+
 applyLanguage(currentLang);
 initConsent();
+initSupabase();
