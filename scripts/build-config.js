@@ -61,7 +61,9 @@ const content = `/**
 window.YAMANO_CONFIG = ${JSON.stringify({ supabaseUrl, supabaseAnonKey, adminEmail }, null, 2)};
 `;
 
+// Always write config.js next to index.html in the project root (never into a missing folder).
+fs.mkdirSync(path.dirname(configPath), { recursive: true });
 fs.writeFileSync(configPath, content, 'utf8');
 console.log(
-  `[build-config] config.js written — Supabase ${supabaseUrl && supabaseAnonKey ? 'ENABLED' : 'disabled (local fallback)'}`
+  `[build-config] Written ${configPath} — Supabase ${supabaseUrl && supabaseAnonKey ? 'ENABLED' : 'disabled (local fallback)'}`
 );
