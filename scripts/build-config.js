@@ -60,7 +60,9 @@ function sanitizeSupabaseUrl(raw) {
     if (!parsed.host) return '';
     const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(parsed.hostname);
     const protocol = isLocal ? parsed.protocol : 'https:';
-    return `${protocol}//${parsed.host}`;
+    // Guard against the legacy typo ref (…bfmfkuy) that does not resolve in DNS.
+    const host = parsed.host.toLowerCase().replace('vfdiplgchjbzbfmfkuy.', 'vfdiplgchjbzbfmfbkuy.');
+    return `${protocol}//${host}`;
   } catch {
     return value
       .replace(/[?#].*$/, '')
