@@ -55,7 +55,7 @@
 - أو عدّل `config.js` يدوياً.
 
 > إذا لم تُضبط متغيرات البيئة → يستخدم `build-config.js` القيم الإنتاجية الافتراضية:
-> `NEXT_PUBLIC_SUPABASE_URL=https://vfdiplgchjbzbfmfkuy.supabase.co` ومفتاح `anon` المرفق في السكربت/`config.js`.
+> `NEXT_PUBLIC_SUPABASE_URL=https://vfdiplgchjbzbfmfbkuy.supabase.co` ومفتاح `publishable` المرفق في السكربت/`config.js`.
 
 ### 4) الدخول إلى لوحة التحكم
 - اضغط **5 مرات على شعار الموقع** أعلى الصفحة.

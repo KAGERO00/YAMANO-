@@ -6,7 +6,7 @@
  * Supabase URL is normalized to https://<ref>.supabase.co only.
  */
 window.YAMANO_CONFIG = {
-  "supabaseUrl": "https://vfdiplgchjbzbfmfkuy.supabase.co",
-  "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmZGlwbGdjaGpiemJmbWZia3V5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NzA2OTcsImV4cCI6MjExNDE0NjY5N30.m6r3BBLyITmnrkXJCz0YRMcJed2IBZeSYxBpaiTfaI0",
+  "supabaseUrl": "https://vfdiplgchjbzbfmfbkuy.supabase.co",
+  "supabaseAnonKey": "sb_publishable_s94AVApsc1n78jtArUtdDQ_31z7d-Vw",
   "adminEmail": ""
 };

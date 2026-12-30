@@ -21,9 +21,9 @@ const fs = require('fs');
 const path = require('path');
 
 // Production fallback values (used when env vars are not provided)
-const DEFAULT_SUPABASE_URL = 'https://vfdiplgchjbzbfmfkuy.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmZGlwbGdjaGpiemJmbWZia3V5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NzA2OTcsImV4cCI6MjExNDE0NjY5N30.m6r3BBLyITmnrkXJCz0YRMcJed2IBZeSYxBpaiTfaI0';
+// Project ref: vfdiplgchjbzbfmfbkuy (region eu-west-1) — publishable key (browser-safe).
+const DEFAULT_SUPABASE_URL = 'https://vfdiplgchjbzbfmfbkuy.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_s94AVApsc1n78jtArUtdDQ_31z7d-Vw';
 
 const root = path.resolve(__dirname, '..');
 const configPath = path.join(root, 'config.js');
