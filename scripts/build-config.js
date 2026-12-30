@@ -41,7 +41,28 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const supabaseUrl = (env.NEXT_PUBLIC_SUPABASE_URL || env.SUPABASE_URL || '').trim();
+// Strip path prefixes such as /rest/v1 or /storage/v1, query/hash and trailing slashes
+// so only the project origin https://<ref>.supabase.co is stored.
+function sanitizeSupabaseUrl(raw) {
+  let value = String(raw ?? '').trim();
+  if (!value) return '';
+  if (!/^https?:\/\//i.test(value)) value = `https://${value}`;
+  try {
+    const parsed = new URL(value);
+    if (!parsed.host) return '';
+    const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(parsed.hostname);
+    const protocol = isLocal ? parsed.protocol : 'https:';
+    return `${protocol}//${parsed.host}`;
+  } catch {
+    return value
+      .replace(/[?#].*$/, '')
+      .replace(/\/+$/, '')
+      .replace(/\/(rest|storage|auth|realtime)(\/.*)?$/i, '');
+  }
+}
+
+const rawSupabaseUrl = env.NEXT_PUBLIC_SUPABASE_URL || env.SUPABASE_URL || '';
+const supabaseUrl = sanitizeSupabaseUrl(rawSupabaseUrl);
 const supabaseAnonKey = (env.NEXT_PUBLIC_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || '').trim();
 const adminEmail = (env.NEXT_PUBLIC_ADMIN_EMAIL || '').trim();
 
@@ -64,6 +85,11 @@ window.YAMANO_CONFIG = ${JSON.stringify({ supabaseUrl, supabaseAnonKey, adminEma
 // Always write config.js next to index.html in the project root (never into a missing folder).
 fs.mkdirSync(path.dirname(configPath), { recursive: true });
 fs.writeFileSync(configPath, content, 'utf8');
+if (rawSupabaseUrl && supabaseUrl && rawSupabaseUrl.trim() !== supabaseUrl) {
+  console.log(`[build-config] Normalized Supabase URL "${rawSupabaseUrl}" -> "${supabaseUrl}"`);
+}
 console.log(
-  `[build-config] Written ${configPath} — Supabase ${supabaseUrl && supabaseAnonKey ? 'ENABLED' : 'disabled (local fallback)'}`
+  `[build-config] Written ${configPath} — Supabase ${
+    supabaseUrl && supabaseAnonKey ? `ENABLED (${supabaseUrl})` : 'disabled (local fallback)'
+  }`
 );

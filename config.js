@@ -6,7 +6,9 @@
  * (from Vercel environment variables or a local .env file).
  *
  * You can also edit the values below manually.
- * Leave them empty to keep the safe local fallback mode (localStorage, no cloud).
+ * Supabase URL is normalized automatically: any path prefix such as /rest/v1
+ * or trailing slash is stripped, leaving only https://<ref>.supabase.co.
+ * Leave the values empty to keep the safe local fallback mode (localStorage, no cloud).
  * NEVER put the Supabase service_role key here — only the anon public key.
  */
 window.YAMANO_CONFIG = {
