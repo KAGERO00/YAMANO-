@@ -672,31 +672,6 @@ button, input, select, textarea {
   display: block;
 }
 
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.85rem;
-  margin-top: 1.5rem;
-}
-
-.stat-box {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 0.9rem;
-  text-align: center;
-}
-
-.stat-box strong {
-  display: block;
-  font-size: 1.35rem;
-  color: var(--accent);
-}
-
-.stat-box span {
-  font-size: 0.8rem;
-  opacity: 0.9;
-}
-
 .testimonials {
   display: grid;
   gap: 1rem;
@@ -917,29 +892,6 @@ button, input, select, textarea {
   opacity: 0.95;
 }
 
-.gallery-picker {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.7rem 0.85rem;
-  margin-bottom: 0.85rem;
-  display: grid;
-  gap: 0.4rem;
-}
-
-.gallery-picker legend {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--primary);
-  padding: 0 0.25rem;
-}
-
-.gallery-picker label {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.86rem;
-}
-
 /* Admin image uploader */
 .image-uploader {
   display: flex;
@@ -1038,13 +990,6 @@ button, input, select, textarea {
   inset-inline-end: 6px;
   background: rgba(220, 38, 38, 0.94);
   color: #fff;
-}
-
-.admin-reset-hint {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin: 0;
 }
 
 .detail-main-img {

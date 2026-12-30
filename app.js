@@ -121,20 +121,10 @@ const TRANSLATIONS = {
     sortPriceDesc: 'الثمن: من الأعلى للأقل',
     sortAreaDesc: 'المساحة: الأكبر أولاً',
     aboutTitle: 'YAMANO Real Estate — يامانو للعقارات',
-    aboutRole: 'وسيط ومستشار عقاري شخصي بالمغرب منذ 2018',
+    aboutRole: 'وسيط ومستشار عقاري شخصي بالمغرب',
     aboutBio: 'أعمل بشكل مستقل لأضمن لكل عميل تجربة شراء أو كراء واضحة بدون تعقيدات أو وسطاء متعددين. أقوم بفحص العقار وتصويره بنفسي والتفاوض المباشر مع المالك لتحصل على أفضل قيمة ممكنة.',
-    statDeals: 'صفقة ناجحة',
-    statYearsVal: '8 سنوات',
-    statYears: 'خبرة ميدانية',
-    statSat: 'رضا العملاء',
-    testTitle: 'ماذا يقول العملاء؟',
-    testSub: 'تقييمات حقيقية لعملاء تم خدمتهم خلال العام الماضي',
-    test1: '"تعامل احترافي وشفافية كبيرة في عرض كل تفاصيل العقار، ساعدنا في اقتناء شقة في المعاريف بثمن مناسب جداً."',
-    test1Author: '— م. يوسف بنعلي',
-    test2: '"سرعة في الاستجابة وتنظيم المواعيد. عرضت فيلتي في بوسكورة عن طريقه وتم البيع في وقت وجيز."',
-    test2Author: '— الحاج محمد التازي',
-    test3: '"المعلومات والصور في الموقع مطابقة تماماً للواقع، والتواصل عبر الواتساب مريح وسريع."',
-    test3Author: '— سلمى الإدريسي',
+    engageTitle: 'التزامنا معك',
+    engageSub: 'ثلاثة التزامات واضحة نرافقك فيها من أول معاينة إلى إتمام الصفقة.',
     ownerBadge: 'لملاك العقارات',
     ownerTitle: 'هل لديك عقار تريد بيعه أو كراءه؟',
     ownerDesc: 'أرسل لي تفاصيل عقارك، وسأتولى تصويره باحترافية، نشره على منصتي، وفرز المشترين الجادين لك مجاناً حتى إتمام الصفقة.',
@@ -173,11 +163,6 @@ const TRANSLATIONS = {
     adminLblArea: 'الحي',
     adminLblSize: 'المساحة (م²)',
     adminLblRooms: 'عدد الغرف',
-    adminLblImg: 'صورة العقار',
-    imgOptApt: 'صورة شقة فاخرة',
-    imgOptVilla: 'صورة فيلا عائلية',
-    imgOptPool: 'صورة فيلا بمسبح',
-    imgOptComm: 'صورة مبنى تجاري',
     adminLblImages: 'صور العقار',
     adminBtnAddImages: '📷 إضافة صور العقار',
     adminUploading: 'جاري رفع الصور...',
@@ -190,8 +175,6 @@ const TRANSLATIONS = {
     adminEditTitle: (id) => `✏️ تعديل الإعلان #${id}`,
     adminBtnSaveEdit: '💾 حفظ التعديلات',
     adminBtnCancelEdit: 'إلغاء التعديل',
-    adminResetHint: 'زر الاستعادة للتجربة فقط: يعيد العقارات الستة الافتراضية ويحذف أي إعلانات أضفتها.',
-    adminResetConfirm: 'هل أنت متأكد؟ سيتم حذف جميع الإعلانات الحالية واستبدالها بالعقارات التجريبية الستة.',
     toastListingUpdated: 'تم حفظ تعديلات الإعلان',
     toastImageTypeError: 'صيغة غير مدعومة. الصيغ المقبولة: JPG / PNG / WebP فقط.',
     toastImageSizeError: (name) => `الصورة "${name}" تتجاوز الحد الأقصى (5MB).`,
@@ -201,7 +184,6 @@ const TRANSLATIONS = {
     adminLblDesc: 'وصف ومميزات مختصرة',
     adminPhDesc: 'قريب من الخدمات، تشطيب ممتاز، مرآب خاص...',
     adminBtnPublish: 'نشر العقار الآن',
-    adminBtnReset: 'استعادة البيانات التجريبية',
     adminManageTitle: 'إدارة الإعلانات الحالية',
     thCode: 'الرمز',
     thProp: 'العقار',
@@ -250,7 +232,6 @@ const TRANSLATIONS = {
     toastPublished: (id) => `تم نشر الإعلان #${id} بنجاح`,
     toastUpdated: 'تم تحديث حالة العقار',
     toastDeleted: 'تم حذف الإعلان',
-    toastReset: 'تمت استعادة البيانات الافتراضية',
     toastWaOwner: 'جاري فتح واتساب لإرسال بيانات عقارك...',
     toastAdminUnlocked: 'تم فتح لوحة السمسار',
     toastAdminLocked: 'تم قفل لوحة السمسار',
@@ -277,7 +258,6 @@ const TRANSLATIONS = {
     optFurnUnfurnished: 'غير مفروش',
     optFurnFurnished: 'مفروش',
     optFurnPartly: 'مفروش جزئياً',
-    adminLblGallery: 'صور إضافية للمعرض (اختياري)',
     adminLblFeatures: 'المميزات (افصل بينها بفاصلة)',
     adminPhFeatures: 'مسبح خاص، مرآب، قريب من الترامواي',
     privacyLink: 'الخصوصية وملفات تعريف الارتباط',
@@ -344,20 +324,10 @@ const TRANSLATIONS = {
     sortPriceDesc: 'Prix : Décroissant',
     sortAreaDesc: 'Surface : Plus grande',
     aboutTitle: 'YAMANO Real Estate',
-    aboutRole: 'Conseiller & courtier immobilier au Maroc depuis 2018',
+    aboutRole: 'Conseiller & courtier immobilier au Maroc',
     aboutBio: 'J’exerce de manière indépendante pour offrir à chaque client une expérience claire et sereine. J’inspecte, photographie et négocie directement avec les propriétaires pour obtenir les meilleures conditions.',
-    statDeals: 'Transactions',
-    statYearsVal: '8 ans',
-    statYears: 'D’expérience',
-    statSat: 'Satisfaction',
-    testTitle: 'Avis de nos clients',
-    testSub: 'Retours vérifiés de clients accompagnés récemment',
-    test1: '"Service professionnel et grande transparence sur chaque détail. Nous avons trouvé un superbe appartement à Maârif au juste prix."',
-    test1Author: '— Youssef Benali',
-    test2: '"Très réactif et bien organisé. Ma villa à Bouskoura a été vendue rapidement et en toute confiance."',
-    test2Author: '— Haj Mohamed Tazi',
-    test3: '"Les photos et informations correspondent exactement à la réalité. Contact rapide et efficace sur WhatsApp."',
-    test3Author: '— Salma Idrissi',
+    engageTitle: 'Notre engagement',
+    engageSub: 'Trois engagements clairs, de la première visite jusqu’à la signature.',
     ownerBadge: 'Propriétaires',
     ownerTitle: 'Vous avez un bien à vendre ou à louer ?',
     ownerDesc: 'Envoyez-moi les détails de votre bien : je réalise les photos, la mise en ligne et la sélection d’acquéreurs sérieux sans frais initiaux.',
@@ -396,11 +366,6 @@ const TRANSLATIONS = {
     adminLblArea: 'Quartier',
     adminLblSize: 'Surface (m²)',
     adminLblRooms: 'Pièces / Chambres',
-    adminLblImg: 'Photo du bien',
-    imgOptApt: 'Appartement moderne',
-    imgOptVilla: 'Villa familiale',
-    imgOptPool: 'Villa avec piscine',
-    imgOptComm: 'Immeuble commercial',
     adminLblImages: 'Photos du bien',
     adminBtnAddImages: '📷 Ajouter des photos',
     adminUploading: 'Téléversement...',
@@ -413,8 +378,6 @@ const TRANSLATIONS = {
     adminEditTitle: (id) => `✏️ Modifier l’annonce #${id}`,
     adminBtnSaveEdit: '💾 Enregistrer les modifications',
     adminBtnCancelEdit: 'Annuler',
-    adminResetHint: 'Bouton de réinitialisation (démo) : restaure les 6 biens par défaut et supprime vos ajouts.',
-    adminResetConfirm: 'Êtes-vous sûr ? Toutes les annonces actuelles seront supprimées et remplacées par les 6 biens de démo.',
     toastListingUpdated: 'Modifications de l’annonce enregistrées',
     toastImageTypeError: 'Format non pris en charge. Formats acceptés : JPG / PNG / WebP.',
     toastImageSizeError: (name) => `L’image « ${name} » dépasse la limite (5 Mo).`,
@@ -424,7 +387,6 @@ const TRANSLATIONS = {
     adminLblDesc: 'Description et atouts',
     adminPhDesc: 'Proche commodités, belles finitions, parking...',
     adminBtnPublish: 'Publier l’annonce',
-    adminBtnReset: 'Réinitialiser la démo',
     adminManageTitle: 'Annonces actuelles',
     thCode: 'Réf.',
     thProp: 'Bien',
@@ -471,7 +433,6 @@ const TRANSLATIONS = {
     toastPublished: (id) => `Annonce #${id} publiée avec succès`,
     toastUpdated: 'Statut mis à jour',
     toastDeleted: 'Annonce supprimée',
-    toastReset: 'Données de démo restaurées',
     toastWaOwner: 'Ouverture de WhatsApp...',
     toastAdminUnlocked: 'Tableau de bord déverrouillé',
     toastAdminLocked: 'Tableau de bord verrouillé',
@@ -498,7 +459,6 @@ const TRANSLATIONS = {
     optFurnUnfurnished: 'Non meublé',
     optFurnFurnished: 'Meublé',
     optFurnPartly: 'Partiellement meublé',
-    adminLblGallery: 'Photos supplémentaires (optionnel)',
     adminLblFeatures: 'Atouts (séparés par virgule)',
     adminPhFeatures: 'Piscine, parking, proche tramway',
     privacyLink: 'Confidentialité & cookies',
@@ -565,20 +525,10 @@ const TRANSLATIONS = {
     sortPriceDesc: 'Price: High to Low',
     sortAreaDesc: 'Size: Largest First',
     aboutTitle: 'YAMANO Real Estate',
-    aboutRole: 'Independent Real Estate Broker in Morocco since 2018',
+    aboutRole: 'Independent Real Estate Broker in Morocco',
     aboutBio: 'I work directly with buyers, tenants, and owners to deliver a transparent experience without multiple intermediaries. I inspect, photograph, and negotiate each deal personally.',
-    statDeals: 'Closed Deals',
-    statYearsVal: '8 Years',
-    statYears: 'Field Experience',
-    statSat: 'Client Satisfaction',
-    testTitle: 'Client Testimonials',
-    testSub: 'Verified feedback from clients served over the past year',
-    test1: '"Professional and transparent in every detail. Helped us buy a great apartment in Maârif at a fair price."',
-    test1Author: '— Youssef Benali',
-    test2: '"Fast response and smooth viewings. Listed my villa in Bouskoura and closed the sale quickly."',
-    test2Author: '— Haj Mohamed Tazi',
-    test3: '"Photos and details matched reality 100%, and WhatsApp communication was fast and clear."',
-    test3Author: '— Salma Idrissi',
+    engageTitle: 'Our Commitment',
+    engageSub: 'Three clear commitments from your first viewing to closing the deal.',
     ownerBadge: 'For Property Owners',
     ownerTitle: 'Have a property to sell or rent?',
     ownerDesc: 'Send me your property details and I will handle photography, listing, and qualifying serious buyers or tenants until closing.',
@@ -617,11 +567,6 @@ const TRANSLATIONS = {
     adminLblArea: 'Neighborhood',
     adminLblSize: 'Area (sqm)',
     adminLblRooms: 'Bedrooms',
-    adminLblImg: 'Property Photo',
-    imgOptApt: 'Luxury Apartment',
-    imgOptVilla: 'Family Villa',
-    imgOptPool: 'Villa with Pool',
-    imgOptComm: 'Commercial Building',
     adminLblImages: 'Property Photos',
     adminBtnAddImages: '📷 Add Property Photos',
     adminUploading: 'Uploading...',
@@ -634,8 +579,6 @@ const TRANSLATIONS = {
     adminEditTitle: (id) => `✏️ Edit Listing #${id}`,
     adminBtnSaveEdit: '💾 Save Changes',
     adminBtnCancelEdit: 'Cancel',
-    adminResetHint: 'Demo reset button: restores the 6 default properties and removes anything you added.',
-    adminResetConfirm: 'Are you sure? All current listings will be deleted and replaced by the 6 demo properties.',
     toastListingUpdated: 'Listing changes saved',
     toastImageTypeError: 'Unsupported format. Allowed: JPG / PNG / WebP only.',
     toastImageSizeError: (name) => `Image "${name}" exceeds the 5 MB limit.`,
@@ -645,7 +588,6 @@ const TRANSLATIONS = {
     adminLblDesc: 'Short description & highlights',
     adminPhDesc: 'Near amenities, modern finishes, private parking...',
     adminBtnPublish: 'Publish Listing',
-    adminBtnReset: 'Restore Demo Data',
     adminManageTitle: 'Manage Current Listings',
     thCode: 'ID',
     thProp: 'Property',
@@ -692,7 +634,6 @@ const TRANSLATIONS = {
     toastPublished: (id) => `Listing #${id} published`,
     toastUpdated: 'Listing status updated',
     toastDeleted: 'Listing deleted',
-    toastReset: 'Demo data restored',
     toastWaOwner: 'Opening WhatsApp...',
     toastAdminUnlocked: 'Broker panel unlocked',
     toastAdminLocked: 'Broker panel locked',
@@ -719,7 +660,6 @@ const TRANSLATIONS = {
     optFurnUnfurnished: 'Unfurnished',
     optFurnFurnished: 'Furnished',
     optFurnPartly: 'Partly furnished',
-    adminLblGallery: 'Additional gallery images (optional)',
     adminLblFeatures: 'Features (comma separated)',
     adminPhFeatures: 'Private pool, parking, near tramway',
     privacyLink: 'Privacy & cookies',
@@ -753,218 +693,7 @@ const CITY_LABELS = {
   'الدار البيضاء': { ar: 'الدار البيضاء', fr: 'Casablanca', en: 'Casablanca' },
 };
 
-const DEFAULT_LISTINGS = [
-  {
-    id: 101,
-    title: 'فيلا مودرن بمسبح خاص وتصميم عصري',
-    deal: 'sale',
-    status: 'available',
-    type: 'فيلا',
-    area: 'أنفا',
-    city: 'الدار البيضاء',
-    address: 'شارع الأمير عبد القادر',
-    floor: '',
-    furnished: 'unfurnished',
-    price: 3450000,
-    size: 420,
-    rooms: 5,
-    baths: 6,
-    image: 'images/hero-villa.jpg',
-    images: ['images/hero-villa.jpg', 'images/family-villa.jpg', 'images/apartment-living.jpg'],
-    features: ['مسبح خاص', 'رسم عقاري محفظ', 'مرآب لسيارتين', 'تكييف مركزي', 'حديقة'],
-    description: 'فيلا فاخرة حديثة البناء في أرقى شوارع حي أنفا بالدار البيضاء، واجهة مشمسة وتشطيبات عالية الجودة جاهزة للسكن الفوري.',
-    i18n: {
-      fr: {
-        title: 'Villa moderne avec piscine privée et architecture contemporaine',
-        description: 'Villa de luxe récente dans le quartier prestigieux d’Anfa à Casablanca, façade ensoleillée et finitions haut de gamme, prête à habiter.',
-        address: 'Boulevard Abdelkrim El Khattabi',
-        features: ['Piscine privée', 'Titre foncier', 'Garage 2 voitures', 'Climatisation centralisée', 'Jardin'],
-      },
-      en: {
-        title: 'Modern Villa with Private Pool & Contemporary Design',
-        description: 'Recently built luxury villa in prestigious Anfa, Casablanca, featuring sunlit interiors and premium finishes ready for immediate move-in.',
-        address: 'Abdelkrim El Khattabi Boulevard',
-        features: ['Private Pool', 'Titled Property', '2-Car Garage', 'Central AC', 'Garden'],
-      },
-    },
-    createdAt: 1734300000000,
-  },
-  {
-    id: 102,
-    title: 'شقة عائلية فسيحة بإطلالة مشمسة',
-    deal: 'sale',
-    status: 'available',
-    type: 'شقة',
-    area: 'المعاريف',
-    city: 'الدار البيضاء',
-    address: 'شارع محمد الخامس',
-    floor: '3 / 5',
-    furnished: 'unfurnished',
-    price: 1350000,
-    size: 135,
-    rooms: 3,
-    baths: 2,
-    image: 'images/apartment-living.jpg',
-    images: ['images/apartment-living.jpg', 'images/commercial-building.jpg', 'images/family-villa.jpg'],
-    features: ['دخول مؤمن', 'مطبخ مجهز', 'مرآب بالقبو', 'قريبة من الترامواي', 'مصعد'],
-    description: 'شقة مميزة في الطابق الثالث بإقامة هادئة ومراقبة بالكاميرات في قلب المعاريف، صالون واسع وإضاءة طبيعية ممتازة.',
-    i18n: {
-      fr: {
-        title: 'Appartement familial spacieux et très lumineux',
-        description: 'Bel appartement au 3e étage dans une résidence calme et sécurisée au cœur de Maârif, grand salon et excellente luminosité.',
-        address: 'Boulevard Mohammed V',
-        features: ['Accès sécurisé', 'Cuisine équipée', 'Place de parking', 'Proche tramway', 'Ascenseur'],
-      },
-      en: {
-        title: 'Spacious Sunlit Family Apartment',
-        description: 'Bright 3rd-floor apartment in a quiet, secured residence in the heart of Maârif with a generous living room and modern layout.',
-        address: 'Mohammed V Boulevard',
-        features: ['Secured Entry', 'Equipped Kitchen', 'Underground Parking', 'Near Tramway', 'Elevator'],
-      },
-    },
-    createdAt: 1734200000000,
-  },
-  {
-    id: 103,
-    title: 'فيلا عائلية بحديقة أمامية ومدخل مستقل',
-    deal: 'rent',
-    status: 'available',
-    type: 'فيلا',
-    area: 'عين الذئاب',
-    city: 'الدار البيضاء',
-    address: 'قرب كورنيش عين الذئاب',
-    floor: '',
-    furnished: 'partly',
-    price: 18500,
-    size: 350,
-    rooms: 4,
-    baths: 4,
-    image: 'images/family-villa.jpg',
-    images: ['images/family-villa.jpg', 'images/hero-villa.jpg', 'images/apartment-living.jpg'],
-    features: ['حديقة خاصة', 'صالون مغربي وعصري', 'مطبخ مجهز', 'قريبة من الكورنيش'],
-    description: 'فيلا هادئة للكراء طويل الأمد في عين الذئاب، قريبة من المدارس والبحر، بتقسيم عملي ومريح للعائلة.',
-    i18n: {
-      fr: {
-        title: 'Villa familiale avec jardin et entrée indépendante',
-        description: 'Villa calme à louer longue durée à Aïn Diab, proche des écoles et de la corniche, agencement pratique et confortable.',
-        address: 'Near Aïn Diab corniche',
-        features: ['Jardin privé', 'Salon marocain & moderne', 'Cuisine équipée', 'Proche corniche'],
-      },
-      en: {
-        title: 'Family Villa with Front Garden & Private Entrance',
-        description: 'Quiet long-term rental villa in Aïn Diab near schools and the oceanfront, offering a practical and comfortable family layout.',
-        address: 'Near Aïn Diab corniche',
-        features: ['Private Garden', 'Moroccan & Modern Salon', 'Equipped Kitchen', 'Near Corniche'],
-      },
-    },
-    createdAt: 1734100000000,
-  },
-  {
-    id: 104,
-    title: 'محل تجاري ومكاتب على شارع رئيسي',
-    deal: 'rent',
-    status: 'available',
-    type: 'تجاري',
-    area: 'وسط المدينة',
-    city: 'الدار البيضاء',
-    address: 'بولفار عبد الحميد بن باديس',
-    floor: 'الطابق الأرضي + مكتب',
-    furnished: 'unfurnished',
-    price: 22000,
-    size: 210,
-    rooms: 2,
-    baths: 2,
-    image: 'images/commercial-building.jpg',
-    images: ['images/commercial-building.jpg', 'images/apartment-living.jpg'],
-    features: ['واجهة زجاجية', 'رواج تجاري عالي', 'قريب من الترامواي', 'مواقف قريبة'],
-    description: 'مساحة تجارية مميزة مناسبة لشركة، عيادة، أو صالة عرض على طريق رئيسي وسط الدار البيضاء.',
-    i18n: {
-      fr: {
-        title: 'Local commercial & bureaux sur boulevard principal',
-        description: 'Espace commercial idéal pour société, clinique ou showroom sur un axe principal très fréquenté du centre-ville.',
-        address: 'Boulevard Abdelhamid Ben Badis',
-        features: ['Vitrine sur rue', 'Fort passage', 'Proche tramway', 'Stationnement facile'],
-      },
-      en: {
-        title: 'Prime Retail Showroom & Offices on Main Boulevard',
-        description: 'Versatile commercial space ideal for a corporate office, clinic, or brand showroom along a busy city-center boulevard.',
-        address: 'Abdelhamid Ben Badis Boulevard',
-        features: ['Glass Storefront', 'High Foot Traffic', 'Near Tramway', 'Nearby Parking'],
-      },
-    },
-    createdAt: 1734000000000,
-  },
-  {
-    id: 105,
-    title: 'شقة استوديو مفروشة بالكامل للكراء',
-    deal: 'rent',
-    status: 'available',
-    type: 'شقة',
-    area: 'المعاريف',
-    city: 'الدار البيضاء',
-    address: 'حي المعاريف — قرب محطة الترام',
-    floor: '2 / 4',
-    furnished: 'furnished',
-    price: 5800,
-    size: 68,
-    rooms: 1,
-    baths: 1,
-    image: 'images/apartment-living.jpg',
-    images: ['images/apartment-living.jpg', 'images/hero-villa.jpg'],
-    features: ['أثاث حديث', 'واي فاي ألياف بصرية', 'مكيف', 'إقامة محروسة'],
-    description: 'استوديو أنيق مفروش بالكامل وجاهز للسكن فوراً في المعاريف، مثالي للمهنيين والباحثين عن الهدوء والقرب من المرافق.',
-    i18n: {
-      fr: {
-        title: 'Studio chic entièrement meublé à louer',
-        description: 'Studio élégant entièrement meublé et prêt à emménager à Maârif, idéal pour cadres recherchant calme et proximité.',
-        address: 'Maârif — near tram station',
-        features: ['Mobilier moderne', 'Fibre optique', 'Climatisation', 'Résidence gardée'],
-      },
-      en: {
-        title: 'Fully Furnished Modern Studio for Rent',
-        description: 'Stylish move-in-ready furnished studio in Maârif, ideal for professionals seeking comfort and walkability.',
-        address: 'Maârif — near tram station',
-        features: ['Modern Furniture', 'Fiber Internet', 'Air Conditioning', 'Guarded Residence'],
-      },
-    },
-    createdAt: 1733900000000,
-  },
-  {
-    id: 106,
-    title: 'بقعة أرضية محفظة على واجهتين',
-    deal: 'sale',
-    status: 'sold',
-    type: 'أرض',
-    area: 'بوسكورة',
-    city: 'الدار البيضاء',
-    address: 'بوسكورة — حي سكني هادئ',
-    floor: '',
-    furnished: 'unfurnished',
-    price: 1850000,
-    size: 400,
-    rooms: 0,
-    baths: 0,
-    image: 'images/family-villa.jpg',
-    images: ['images/family-villa.jpg', 'images/commercial-building.jpg'],
-    features: ['واجهتان (شوكة)', 'تيتر فونسي جاهز', 'مجهزة بالماء والكهرباء'],
-    description: 'تم إتمام بيع هذه البقعة الأرضية المميزة في بوسكورة. تواصل معنا لتوفير فرص مماثلة في نفس المنطقة.',
-    i18n: {
-      fr: {
-        title: 'Terrain titré d’angle à deux façades',
-        description: 'Vente finalisée pour ce terrain constructible à Bouskoura. Contactez-nous pour des opportunités similaires dans le secteur.',
-        address: 'Bouskoura — quartier résidentiel calme',
-        features: ['Terrain d’angle', 'Titre foncier prêt', 'Viabilisé eau & électricité'],
-      },
-      en: {
-        title: 'Corner Titled Land Plot with Two Frontages',
-        description: 'Sale successfully closed for this prime residential plot in Bouskoura. Contact us for similar opportunities nearby.',
-        address: 'Bouskoura — quiet residential area',
-        features: ['Corner Plot', 'Titled Deed Ready', 'Utilities Connected'],
-      },
-    },
-    createdAt: 1733800000000,
-  },
-];
+const DEFAULT_LISTINGS = [];
 
 // Application State
 let currentLang = loadLang();
@@ -1033,19 +762,19 @@ function normalizeListing(item) {
 
 function loadListings() {
   if (getSupabase()) {
-    // Cloud mode: show defaults instantly, then syncListingsFromSupabase() replaces them.
-    return structuredClone(DEFAULT_LISTINGS).map(normalizeListing);
+    // Cloud mode: start empty, then syncListingsFromSupabase() fills the published listings.
+    return [];
   }
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.listings);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed.map(normalizeListing);
+      if (Array.isArray(parsed)) return parsed.map(normalizeListing);
     }
   } catch (e) {
     console.warn('Could not load saved listings:', e);
   }
-  return structuredClone(DEFAULT_LISTINGS).map(normalizeListing);
+  return [];
 }
 
 function saveListings() {
@@ -1236,7 +965,7 @@ function updateSeo() {
   const description = t('seoDescription');
   const title = t('pageTitle');
   const locale = currentLang === 'ar' ? 'ar_MA' : currentLang === 'fr' ? 'fr_MA' : 'en_GB';
-  const heroImage = `${site}/${DEFAULT_LISTINGS[0].image.replace(/^\.?\//, '')}`;
+  const heroImage = `${site}/images/hero-villa.jpg`;
 
   const setMeta = (id, attr, value) => {
     const el = document.getElementById(id);
@@ -2259,43 +1988,6 @@ adminTableBody.addEventListener('click', async (e) => {
     renderListings();
     showToast(t('toastDeleted'));
   }
-});
-
-document.getElementById('reset-demo-btn').addEventListener('click', async () => {
-  if (!window.confirm(t('adminResetConfirm'))) return;
-
-  const defaults = structuredClone(DEFAULT_LISTINGS).map(normalizeListing);
-  const client = getSupabase();
-
-  if (client) {
-    const { error: deleteError } = await client.from('listings').delete().neq('id', 0);
-    if (deleteError) {
-      console.error('Supabase reset (delete) failed:', deleteError);
-      showToast(t('toastSaveError'));
-      return;
-    }
-    const { error: insertError } = await client
-      .from('listings')
-      .insert(defaults.map((item) => ({ id: item.id, ...listingToRow(item) })));
-    if (insertError) {
-      console.error('Supabase reset (insert) failed:', insertError);
-      showToast(t('toastSaveError'));
-      return;
-    }
-    await syncListingsFromSupabase();
-  } else {
-    const previousListings = listings;
-    listings = defaults;
-    if (!saveListings()) {
-      listings = previousListings;
-      showToast(t('toastSaveError'));
-      return;
-    }
-    renderAdminTable();
-    renderListings();
-  }
-  resetAdminForm();
-  showToast(t('toastReset'));
 });
 
 // Owner Lead Form

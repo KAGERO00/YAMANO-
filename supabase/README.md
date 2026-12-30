@@ -10,7 +10,7 @@
 | الملف | الوصف |
 |---|---|
 | `supabase/schema.sql` | إنشاء جدول `public.listings` + الفهارس + سياسات RLS |
-| `supabase/seed.sql` | إدخال العقارات الافتراضية الستة (101–106) مع ترجماتها |
+| `supabase/cleanup-demo-listings.sql` | حذف العقارات التجريبية القديمة (101–106) إن كانت موجودة |
 | `supabase/storage.sql` | إنشاء bucket `yamano-images` + سياسات RLS للرفع/القراءة/الحذف |
 | `supabase/password-admin-policies.sql` | ترقية السياسات للمشاريع المُنشأة سابقاً (سماح `anon` بالكتابة للوحة المحمية بكلمة المرور) |
 | `supabase/README.md` | هذا الملف |
@@ -19,11 +19,11 @@
 
 ### 1) قاعدة البيانات
 1. افتح [Supabase Dashboard](https://supabase.com/dashboard) → مشروعك.
-2. **SQL Editor** → **New query** → الصق `schema.sql` → **Run**.
-3. **New query** → الصق `seed.sql` → **Run**.
+2. **SQL Editor** → **New query** → الصق `schema.sql` → **Run** (المشروع نظيف بدون أي عروض تجريبية).
+3. **New query** → الصق `cleanup-demo-listings.sql` → **Run** (لحذف العقارات التجريبية 101–106 إن كانت أُضيفت سابقاً).
 4. **New query** → الصق `storage.sql` → **Run**.
    - (بديل يدوي لـ `storage.sql`: **Storage → Create bucket** باسم `yamano-images` مع تفعيل **Public bucket**، ثم **Policies** للسماح بـ `SELECT` للجميع و `INSERT/UPDATE/DELETE` للجميع.)
-- **إذا كنت نفّذت `schema.sql` و `storage.sql` من قبل**: شغّل فقط `password-admin-policies.sql` لتحديث السياسات (بدون حذف بياناتك).
+- **إذا كنت نفّذت `schema.sql` و `storage.sql` من قبل**: شغّل فقط `password-admin-policies.sql` + `cleanup-demo-listings.sql` (بدون حذف إعلاناتك الحقيقية).
 
 ### 2) كلمة مرور لوحة التحكم (بدون Supabase Auth)
 - الدخول للوحة يبقى كما كان: **5 ضغطات على شعار الموقع + كلمة المرور** الموجودة في `BROKER_CONFIG.adminPassword` داخل `app.js` (القيمة الافتراضية `yamano2026` — لم تتغيّر).
@@ -54,7 +54,8 @@
   ثم شغّل `node scripts/build-config.js`.
 - أو عدّل `config.js` يدوياً.
 
-> إذا تُركت القيم فارغة → الوضع المحلي الاحتياطي (لا يتعطل الموقع أبداً).
+> إذا لم تُضبط متغيرات البيئة → يستخدم `build-config.js` القيم الإنتاجية الافتراضية:
+> `NEXT_PUBLIC_SUPABASE_URL=https://vfdiplgchjbzbfmfkuy.supabase.co` ومفتاح `anon` المرفق في السكربت/`config.js`.
 
 ### 4) الدخول إلى لوحة التحكم
 - اضغط **5 مرات على شعار الموقع** أعلى الصفحة.
@@ -67,7 +68,7 @@
 - **الصورة الأولى** هي الصورة الرئيسية (Cover)؛ يمكن تعيين أي صورة كرئيسية بزر ★ أو إزالتها بزر ✕ قبل الحفظ.
 - عند حفظ العقار تُخزَّن الروابط في `public.listings` (`image` = الرئيسية، `images` = كل الصور JSONB) — فتبقى الصور بعد إعادة التحميل والنشر على Vercel.
 - زر **✏️ تعديل** بجانب كل عقار يملأ النموذج ببياناته وصوره لتعديلها وحفظها.
-- زر **«استعادة البيانات التجريبية»** للتجربة فقط: يطلب تأكيداً ثم يعيد العقارات الستة الافتراضية ويحذف أي إضافات. في وضع Supabase يتطلب صلاحيات المدير المسجل.
+- لا توجد بيانات أو عروض تجريبية في الموقع؛ يعرض الموقع فقط الإعلانات الحقيقية الموجودة في جدول `public.listings`.
 
 ## 🔑 الأمان
 - `NEXT_PUBLIC_SUPABASE_URL` و `NEXT_PUBLIC_SUPABASE_ANON_KEY` آمنان للنشر في كود الويب (الوصول محكوم بـ RLS).
